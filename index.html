@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="te">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -34,6 +34,9 @@
     };
   </script>
   <style>
+    /* Larger base size: every Tailwind rem size scales with it. Telugu script gets a little more. */
+    html { font-size: 112.5%; }
+    html[lang="te"] { font-size: 118.75%; }
     body {
       background-color: #FDFBF7;
       color: #1F1C18;
@@ -120,7 +123,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <!-- Currency -->
         <div>
-          <label id="lblCurrency" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Currency</label>
+          <label id="lblCurrency" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Currency</label>
           <div class="grid grid-cols-3 gap-1" role="group" aria-label="Display currency">
             <button type="button" data-currency="INR" class="currency-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">₹ INR</button>
             <button type="button" data-currency="USD" class="currency-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">$ USD</button>
@@ -130,7 +133,7 @@
 
         <!-- Karat -->
         <div>
-          <label id="lblKarat" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Karat</label>
+          <label id="lblKarat" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Karat</label>
           <div class="grid grid-cols-3 gap-1" role="group" aria-label="Gold purity">
             <button type="button" data-karat="22K" class="karat-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">22K</button>
             <button type="button" data-karat="24K" class="karat-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">24K</button>
@@ -140,8 +143,8 @@
 
         <!-- Weight -->
         <div>
-          <label id="lblWeight" for="weightSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Weight</label>
-          <select id="weightSelect" class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-gold-400">
+          <label id="lblWeight" for="weightSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Weight</label>
+          <select id="weightSelect" class="w-full px-3 py-2.5 text-base sm:text-lg font-bold rounded-xl border-2 border-gold-400 bg-gold-50 text-stone-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
             <option value="10" selected>10 Grams</option>
             <option value="1">1 Gram</option>
             <option value="8">8 Grams (1 Sovereign)</option>
@@ -152,7 +155,7 @@
 
         <!-- U.S. State (Default Illinois) -->
         <div>
-          <label id="lblUsState" for="usStateSelect" class="block text-[11px] font-semibold uppercase tracking-wider text-stone-500 mb-1.5">U.S. State Tax</label>
+          <label id="lblUsState" for="usStateSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">U.S. State Tax</label>
           <select id="usStateSelect" class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-gold-400">
             <option value="IL" selected>Illinois (10.25%)</option>
             <option value="NJ">New Jersey (6.625%)</option>
@@ -256,47 +259,51 @@
     <section class="card-surface rounded-2xl p-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
-          <h2 id="lblTrendsTitle" class="text-base sm:text-lg font-bold text-stone-900">Price Trend Graph</h2>
-          <p id="chartSubtitle" class="text-xs text-stone-500 mt-0.5">Past 6 months — India vs. U.S. (with sales tax)</p>
+          <h2 id="lblTrendsTitle" class="text-lg sm:text-xl font-bold text-stone-900">Price Trend Graph</h2>
+          <p id="chartSubtitle" class="text-sm text-stone-500 mt-0.5"></p>
         </div>
         <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-chart-tab="6m" id="tab6m" class="chart-tab-btn pill-active px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">Past 6 Months</button>
-          <button type="button" data-chart-tab="weeks" id="tabWeeks" class="chart-tab-btn pill-inactive px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">Last 30 Days</button>
-          <button type="button" data-chart-tab="fx" id="tabFx" class="chart-tab-btn pill-inactive px-3 py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">USD / INR</button>
+          <button type="button" data-chart-tab="6m" id="tab6m" class="chart-tab-btn pill-active px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">Past 6 Months</button>
+          <button type="button" data-chart-tab="weeks" id="tabWeeks" class="chart-tab-btn pill-inactive px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">Last 30 Days</button>
+          <button type="button" data-chart-tab="fx" id="tabFx" class="chart-tab-btn pill-inactive px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">USD / INR</button>
         </div>
       </div>
 
-      <!-- Compact Legend -->
-      <div id="chartOptionsBar" class="flex flex-wrap items-center justify-between gap-2 mb-3 text-xs text-stone-600">
+      <!-- One-sentence takeaway -->
+      <p id="chartInsight" class="text-base sm:text-lg font-semibold text-stone-900 mb-1"></p>
+      <p id="chartHint" class="text-sm text-stone-500 mb-3"></p>
+
+      <!-- Legend -->
+      <div id="chartOptionsBar" class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm text-stone-600">
         <div class="flex flex-wrap items-center gap-4 font-medium">
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> <span id="lblLegendIn">India</span> (<span id="legendInTax">3% GST</span>)</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> <span id="lblLegendUs">U.S.</span> (<span id="legendUsTax">10.25% Tax</span>)</span>
           <span id="legendUsSpotWrap" class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> <span id="lblLegendSpot">U.S. Spot (0%)</span></span>
         </div>
-        <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs text-stone-600">
-          <input id="showUsSpotToggle" type="checkbox" checked class="w-3.5 h-3.5 accent-emerald-600 cursor-pointer" />
+        <label class="inline-flex items-center gap-1.5 cursor-pointer text-sm text-stone-600">
+          <input id="showUsSpotToggle" type="checkbox" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
           <span id="lblShowSpotToggle">Pre-Tax Line</span>
         </label>
       </div>
 
       <!-- Fixed-height chart container -->
-      <div class="relative h-72 sm:h-80 w-full">
+      <div class="relative h-80 sm:h-96 w-full">
         <canvas id="mainTrendChart"></canvas>
       </div>
 
       <!-- Compact 3-Stat Strip -->
       <div class="grid grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-stone-100 text-center sm:text-left">
         <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-[11px] font-semibold text-stone-500" id="stat1Label">6M Peak</p>
-          <p class="text-xs sm:text-sm font-bold text-stone-900 mt-0.5" id="stat1Value">—</p>
+          <p class="text-xs font-semibold text-stone-500" id="stat1Label">6M Peak</p>
+          <p class="text-sm sm:text-base font-bold text-stone-900 mt-0.5" id="stat1Value">—</p>
         </div>
         <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-[11px] font-semibold text-stone-500" id="stat2Label">6M Low</p>
-          <p class="text-xs sm:text-sm font-bold text-stone-900 mt-0.5" id="stat2Value">—</p>
+          <p class="text-xs font-semibold text-stone-500" id="stat2Label">6M Low</p>
+          <p class="text-sm sm:text-base font-bold text-stone-900 mt-0.5" id="stat2Value">—</p>
         </div>
         <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-[11px] font-semibold text-stone-500" id="stat3Label">vs. Aug Peak</p>
-          <p class="text-xs sm:text-sm font-bold text-emerald-700 mt-0.5" id="stat3Value">—</p>
+          <p class="text-xs font-semibold text-stone-500" id="stat3Label">vs. Aug Peak</p>
+          <p class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5" id="stat3Value">—</p>
         </div>
       </div>
     </section>
@@ -306,17 +313,17 @@
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <h2 id="lblCalcTitle" class="text-base sm:text-lg font-bold text-stone-900">Final Bill Calculator (with Making &amp; Checkout Tax/GST)</h2>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-preset-grams="8" class="preset-gram-btn px-2.5 py-1 text-xs font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">8g</button>
-          <button type="button" data-preset-grams="20" class="preset-gram-btn px-2.5 py-1 text-xs font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">20g</button>
-          <button type="button" data-preset-grams="40" class="preset-gram-btn px-2.5 py-1 text-xs font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">40g</button>
-          <button type="button" data-preset-grams="80" class="preset-gram-btn px-2.5 py-1 text-xs font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">80g</button>
+          <button type="button" data-preset-grams="8" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">8g</button>
+          <button type="button" data-preset-grams="20" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">20g</button>
+          <button type="button" data-preset-grams="40" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">40g</button>
+          <button type="button" data-preset-grams="80" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">80g</button>
         </div>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-xl bg-gold-50/70 border border-gold-200/60 mb-4">
         <div>
           <label id="lblCalcGrams" for="calcGramsInput" class="block text-xs font-semibold text-stone-700 mb-1">Grams</label>
-          <input id="calcGramsInput" type="number" min="1" max="1000" step="1" value="20" class="w-full px-2.5 py-1.5 text-sm font-bold rounded-lg border border-stone-300 bg-white" />
+          <input id="calcGramsInput" type="number" inputmode="decimal" min="1" max="1000" step="1" value="20" class="w-full px-3 py-2.5 text-base sm:text-lg font-bold rounded-xl border-2 border-gold-400 bg-white" />
         </div>
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
@@ -393,7 +400,7 @@
       <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 mb-4 flex items-center justify-between gap-3">
         <div>
           <p id="modalFxBoxTitle" class="text-xs font-bold text-indigo-950">Fetch Latest USD / INR</p>
-          <p id="fxFetchStatus" class="text-[11px] text-indigo-700 mt-0.5">Pulls current public exchange rate.</p>
+          <p id="fxFetchStatus" class="text-xs text-indigo-700 mt-0.5">Pulls current public exchange rate.</p>
         </div>
         <button id="btnFetchLiveFx" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 cursor-pointer">
           Fetch FX
@@ -458,7 +465,7 @@
         tabWeeks: 'Last 30 Days',
         tabFx: 'USD / INR',
         lblLegendSpot: 'U.S. Spot (0%)',
-        lblShowSpotToggle: 'Pre-Tax Line',
+        lblShowSpotToggle: 'Show U.S. price before tax',
         lblCalcTitle: 'Final Bill Calculator (with Making & Checkout Tax/GST)',
         lblCalcGrams: 'Grams',
         lblCalcUsMake: 'U.S. Making',
@@ -521,7 +528,7 @@
         tabWeeks: 'గత 30 రోజులు',
         tabFx: 'డాలర్ / రూపాయి',
         lblLegendSpot: 'US స్పాట్ (0%)',
-        lblShowSpotToggle: 'ప్రీ-టాక్స్ లైన్',
+        lblShowSpotToggle: 'పన్ను ముందు U.S. ధర చూపించు',
         lblCalcTitle: 'తుది బిల్లు కాలిక్యులేటర్ (తయారీ + టాక్స్ / GST)',
         lblCalcGrams: 'గ్రాములు',
         lblCalcUsMake: 'US తయారీ',
@@ -604,7 +611,7 @@
 
 
     const state = {
-      lang: 'en',
+      lang: 'te',
       fx: 0,
       usSpotOz: 0,
       in22k10g: 0,
@@ -618,7 +625,7 @@
       customTax: 8.25,
       includeIndiaGst: true,
       activeChartTab: '6m',
-      showUsSpotLine: true,
+      showUsSpotLine: false,
       calcGrams: 20,
       calcUsMakingPct: 10,
       calcInMakingPct: 12,
@@ -711,6 +718,10 @@
         const el = document.getElementById(id);
         if (el) el.textContent = t(key);
       });
+      const weightNames = state.lang === 'te'
+        ? { '10': '10 గ్రాములు', '1': '1 గ్రాము', '8': '8 గ్రాములు (1 సావరిన్)', '11.6638': '1 తులం (11.66 గ్రా)', '100': '100 గ్రాములు' }
+        : { '10': '10 Grams', '1': '1 Gram', '8': '8 Grams (1 Sovereign)', '11.6638': '11.66g (1 Tola)', '100': '100 Grams' };
+      document.querySelectorAll('#weightSelect option').forEach(o => { if (weightNames[o.value]) o.textContent = weightNames[o.value]; });
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === state.lang;
         btn.classList.toggle('lang-active', active);
@@ -847,6 +858,60 @@
       renderCalculator();
     }
 
+    // Compact axis labels: Indian lakh style for rupees (₹1.20L), plain dollars.
+    function fmtAxisInr(v) { return v >= 100000 ? `₹${(v / 100000).toFixed(2)}L` : '₹' + Math.round(v).toLocaleString('en-IN'); }
+    function fmtAxisUsd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
+
+    // Draws each line's latest value at its right end, so the reader needn't hunt in the legend.
+    const endLabelPlugin = {
+      id: 'endLabels',
+      afterDatasetsDraw(chart, args, opts) {
+        if (!opts || !opts.items) return;
+        const { ctx } = chart;
+        const placed = [];
+        opts.items.forEach(item => {
+          const meta = chart.getDatasetMeta(item.index);
+          if (!meta || meta.hidden || !meta.data.length) return;
+          const pt = meta.data[meta.data.length - 1];
+          placed.push({ x: pt.x, y: pt.y, ...item });
+        });
+        placed.sort((a, b) => a.y - b.y);
+        for (let i = 1; i < placed.length; i++) {
+          if (placed[i].y - placed[i - 1].y < 34) placed[i].y = placed[i - 1].y + 34;
+        }
+        ctx.save();
+        placed.forEach(p => {
+          const x = p.x + 10;
+          ctx.fillStyle = p.color;
+          ctx.beginPath(); ctx.arc(x + 4, p.y - 7, 4, 0, Math.PI * 2); ctx.fill();
+          ctx.textBaseline = 'middle';
+          if (chart.width >= 560) {
+            ctx.fillStyle = '#57534E';
+            ctx.font = '600 12px Inter, "Noto Sans Telugu", sans-serif';
+            const room = chart.width - (x + 12) - 4;
+            let name = p.name;
+            while (name.length > 1 && ctx.measureText(name).width > room) name = name.slice(0, -2) + '…';
+            ctx.fillText(name, x + 12, p.y - 7);
+          }
+          ctx.fillStyle = '#1C1917';
+          ctx.font = '800 14px Inter, "Noto Sans Telugu", sans-serif';
+          ctx.fillText(p.value, x, p.y + 9);
+        });
+        ctx.restore();
+      }
+    };
+
+    const AXIS_FONT = { size: 13, family: 'Inter, "Noto Sans Telugu", sans-serif' };
+    const TOOLTIP_OPTS = {
+      padding: 12,
+      titleFont: { size: 14, weight: '700' },
+      bodyFont: { size: 14 },
+      footerFont: { size: 13, weight: '700' },
+      bodySpacing: 6,
+      boxPadding: 6,
+      usePointStyle: true
+    };
+
     function renderChart() {
       const ctx = document.getElementById('mainTrendChart').getContext('2d');
       const usLoc = getUsLocationInfo();
@@ -855,46 +920,66 @@
       const kFactor = KARAT_FACTOR_FROM_22K[state.karat];
       const w = state.weightGrams;
       const useUsdAxis = state.currencyMode === 'USD';
+      const te = state.lang === 'te';
+      const insightEl = document.getElementById('chartInsight');
 
       if (trendChart) trendChart.destroy();
 
       if (state.activeChartTab === 'fx') {
         const fxSrc = buildSeries('fx');
         const fxVals = fxSrc.map(d => d.fx);
+        const hi = fxVals.indexOf(Math.max(...fxVals));
+        const lo = fxVals.indexOf(Math.min(...fxVals));
+        const nowFx = fxVals[fxVals.length - 1];
         document.getElementById('chartOptionsBar').classList.add('hidden');
-        document.getElementById('chartSubtitle').textContent = state.lang === 'te' ? 'గత 6 నెలల డాలర్ / రూపాయి రేటు' : 'USD to INR exchange rate (6 months)';
+        document.getElementById('chartHint').textContent = te
+          ? 'పైకి వెళ్తే రూపాయి బలహీనం (డాలర్ ఖరీదు), కిందకు వెళ్తే రూపాయి బలం.'
+          : 'Line going up = rupee weaker (a dollar costs more). Going down = rupee stronger.';
+        document.getElementById('chartSubtitle').textContent = te ? 'గత 6 నెలల డాలర్ / రూపాయి రేటు' : 'USD to INR exchange rate, past 6 months';
+        insightEl.textContent = te
+          ? `ఈరోజు 1 డాలర్ = ₹${nowFx.toFixed(2)}. ${fxSrc[hi].label} నాటి గరిష్టం ₹${fxVals[hi].toFixed(2)} కంటే ${nowFx < fxVals[hi] ? 'తక్కువ — రూపాయి బలపడింది' : 'ఎక్కువ'}.`
+          : `Today 1 USD = ₹${nowFx.toFixed(2)}, ${nowFx < fxVals[hi] ? `down from ₹${fxVals[hi].toFixed(2)} on ${fxSrc[hi].label}. The rupee has got stronger.` : 'the highest in 6 months.'}`;
         trendChart = new Chart(ctx, {
           type: 'line',
           data: {
             labels: fxSrc.map(d => d.label),
             datasets: [{
-              label: '1 USD (₹)',
+              label: '1 USD',
               data: fxVals,
               borderColor: '#0F766E',
-              backgroundColor: 'rgba(15, 118, 110, 0.10)',
+              backgroundColor: 'rgba(15, 118, 110, 0.08)',
               borderWidth: 2.5,
-              pointRadius: fxSrc.length > 40 ? 0 : 3.5,
-              pointHoverRadius: 4,
+              pointRadius: fxSrc.length > 40 ? 0 : 3,
+              pointHoverRadius: 6,
               tension: 0.3,
               fill: true
             }]
           },
+          plugins: [endLabelPlugin],
           options: {
             responsive: true,
             maintainAspectRatio: false,
+            layout: { padding: { right: 78, top: 10 } },
             interaction: { mode: 'index', intersect: false },
-            plugins: { legend: { display: false }, tooltip: { callbacks: { label: (c) => ` 1 USD = ₹${c.parsed.y.toFixed(2)}` } } },
-            scales: { y: { grid: { color: '#F3EDE2' }, ticks: { callback: (v) => `₹${v.toFixed(1)}` } }, x: { grid: { display: false } } }
+            plugins: {
+              legend: { display: false },
+              endLabels: { items: [{ index: 0, color: '#0F766E', name: '1 USD', value: `₹${nowFx.toFixed(2)}` }] },
+              tooltip: { ...TOOLTIP_OPTS, callbacks: { label: (c) => ` 1 USD = ₹${c.parsed.y.toFixed(2)}` } }
+            },
+            scales: {
+              y: { grid: { color: '#F3EDE2' }, border: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 6, callback: (v) => `₹${v.toFixed(0)}` } },
+              x: { grid: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 7, maxRotation: 0 } }
+            }
           }
         });
-        const hi = fxVals.indexOf(Math.max(...fxVals));
-        const lo = fxVals.indexOf(Math.min(...fxVals));
         document.getElementById('stat1Label').textContent = `6M ${t('statHigh')}`;
         document.getElementById('stat1Value').textContent = `₹${fxVals[hi].toFixed(2)} (${fxSrc[hi].label})`;
         document.getElementById('stat2Label').textContent = `6M ${t('statLow')}`;
         document.getElementById('stat2Value').textContent = `₹${fxVals[lo].toFixed(2)} (${fxSrc[lo].label})`;
         document.getElementById('stat3Label').textContent = t('statCurrent');
-        document.getElementById('stat3Value').textContent = `₹${state.fx.toFixed(2)}`;
+        const s3 = document.getElementById('stat3Value');
+        s3.textContent = `₹${nowFx.toFixed(2)}`;
+        s3.className = 'text-sm sm:text-base font-bold mt-0.5 text-stone-900';
         return;
       }
 
@@ -903,9 +988,12 @@
       const src = buildSeries(is6m ? '6m' : 'weeks');
       const ptRadius = src.length > 40 ? 0 : 4;
 
-      document.getElementById('chartSubtitle').textContent = state.lang === 'te'
-        ? `${is6m ? 'గత 6 నెలలు' : 'గత 30 రోజులు'} (${state.karat}, ${getWeightLabel(w)})`
-        : `${is6m ? 'Past 6 months' : 'Last 30 days'} (${state.karat}, ${getWeightLabel(w)}) — India vs. ${usLoc.short}`;
+      document.getElementById('chartSubtitle').textContent = te
+        ? `${is6m ? 'గత 6 నెలలు' : 'గత 30 రోజులు'} · ${state.karat} · ${getWeightLabel(w)} · పన్నుతో కలిపి తుది ధర`
+        : `${is6m ? 'Past 6 months' : 'Last 30 days'} · ${state.karat} · ${getWeightLabel(w)} · price you pay incl. tax`;
+      document.getElementById('chartHint').textContent = te
+        ? 'కిందున్న గీత = తక్కువ ధర. రెండు గీతల మధ్య రంగు = తేడా.'
+        : 'Lower line = cheaper place to buy. Shaded gap = the difference.';
 
       const indiaData = src.map(d => {
         const inr = d.in22kInrG * kFactor * w * inGstMult;
@@ -920,45 +1008,64 @@
         return useUsdAxis ? +usd.toFixed(2) : Math.round(usd * d.fx);
       });
 
+      const fmtV = (v) => useUsdAxis ? fmtUsd(v) : fmtInr(v);
+      const lastI = indiaData.length - 1;
+      const inName = t('lblInPrefix');
+      const usName = usLoc.short;
+
       const datasets = [
-        { label: t('lblInPrefix'), data: indiaData, borderColor: '#D97706', borderWidth: 2.5, pointRadius: ptRadius, pointHoverRadius: 4, tension: 0.25 },
-        { label: `${t('lblUsPrefix')} (${usLoc.rate.toFixed(2)}%)`, data: usTaxedData, borderColor: '#4F46E5', borderWidth: 2.5, pointRadius: ptRadius, pointHoverRadius: 4, tension: 0.25 }
+        { label: inName, data: indiaData, borderColor: '#D97706', backgroundColor: '#D97706', borderWidth: 3, pointRadius: ptRadius, pointHoverRadius: 6, tension: 0.25 },
+        { label: `${usName} (${usLoc.rate.toFixed(2)}%)`, data: usTaxedData, borderColor: '#4F46E5', backgroundColor: '#4F46E5', borderWidth: 3, pointRadius: ptRadius, pointHoverRadius: 6, tension: 0.25,
+          // shade the gap between the two lines
+          fill: { target: 0, above: 'rgba(217, 119, 6, 0.10)', below: 'rgba(79, 70, 229, 0.10)' } }
+      ];
+      const endItems = [
+        { index: 0, color: '#D97706', name: inName, value: fmtV(indiaData[lastI]) },
+        { index: 1, color: '#4F46E5', name: usName, value: fmtV(usTaxedData[lastI]) }
       ];
       if (state.showUsSpotLine) {
-        datasets.push({ label: t('lblLegendSpot'), data: usSpotData, borderColor: '#059669', borderDash: [5, 5], borderWidth: 2, pointRadius: ptRadius ? 3 : 0, pointHoverRadius: 3, tension: 0.25 });
+        datasets.push({ label: t('lblLegendSpot'), data: usSpotData, borderColor: '#059669', backgroundColor: '#059669', borderDash: [5, 5], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25 });
       }
 
       trendChart = new Chart(ctx, {
         type: 'line',
         data: { labels: src.map(d => d.label), datasets },
+        plugins: [endLabelPlugin],
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { right: 88, top: 12 } },
           interaction: { mode: 'index', intersect: false },
           plugins: {
             legend: { display: false },
+            endLabels: { items: endItems },
             tooltip: {
+              ...TOOLTIP_OPTS,
               callbacks: {
                 label: (c) => {
                   const pt = src[c.dataIndex];
                   const v = c.parsed.y;
                   if (state.currencyMode === 'BOTH') return ` ${c.dataset.label}: ${fmtInr(v)} (${fmtUsd(v / pt.fx)})`;
-                  return ` ${c.dataset.label}: ${useUsdAxis ? fmtUsd(v) : fmtInr(v)}`;
+                  return ` ${c.dataset.label}: ${fmtV(v)}`;
+                },
+                footer: (items) => {
+                  const i = items[0].dataIndex;
+                  const diff = indiaData[i] - usTaxedData[i];
+                  const cheaper = diff >= 0 ? usName : inName;
+                  return te ? `${cheaper} లో ${fmtV(Math.abs(diff))} తక్కువ` : `${cheaper} cheaper by ${fmtV(Math.abs(diff))}`;
                 }
               }
             }
           },
           scales: {
-            y: { grid: { color: '#F3EDE2' }, ticks: { callback: (v) => useUsdAxis ? '$' + v.toLocaleString('en-US') : '₹' + Math.round(v).toLocaleString('en-IN') } },
-            x: { grid: { display: false } }
+            y: { grid: { color: '#F3EDE2' }, border: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 6, callback: (v) => useUsdAxis ? fmtAxisUsd(v) : fmtAxisInr(v) } },
+            x: { grid: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 7, maxRotation: 0 } }
           }
         }
       });
 
-      const fmtV = (v) => useUsdAxis ? fmtUsd(v) : fmtInr(v);
       const hiI = indiaData.indexOf(Math.max(...indiaData));
       const loI = indiaData.indexOf(Math.min(...indiaData));
-      const lastI = indiaData.length - 1;
       const prefix = is6m ? '6M ' : '';
       document.getElementById('stat1Label').textContent = `${prefix}${t('statPeak')} (${src[hiI].label})`;
       document.getElementById('stat1Value').textContent = fmtV(indiaData[hiI]);
@@ -970,7 +1077,23 @@
       document.getElementById('stat3Label').textContent = is6m ? t('statVsPeak') : t('statMove30');
       const stat3 = document.getElementById('stat3Value');
       stat3.textContent = `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`;
-      stat3.className = `text-xs sm:text-sm font-bold mt-0.5 ${pct > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+      stat3.className = `text-sm sm:text-base font-bold mt-0.5 ${pct > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
+
+      // One plain-language sentence that says what the chart shows.
+      const gap = indiaData[lastI] - usTaxedData[lastI];
+      const cheaperNow = gap >= 0 ? usName : inName;
+      const trendPct = Math.abs(pct).toFixed(1);
+      if (te) {
+        const trend = is6m
+          ? (pct < 0 ? `${src[hiI].label} గరిష్టం నుండి భారత్ ధర ${trendPct}% తగ్గింది` : 'భారత్ ధర 6 నెలల గరిష్టంలో ఉంది')
+          : `గత 30 రోజుల్లో భారత్ ధర ${trendPct}% ${pct >= 0 ? 'పెరిగింది' : 'తగ్గింది'}`;
+        insightEl.textContent = `${trend}. ఈరోజు ${cheaperNow} లో ${fmtV(Math.abs(gap))} తక్కువ.`;
+      } else {
+        const trend = is6m
+          ? (pct < 0 ? `India's price is down ${trendPct}% from its ${src[hiI].label} peak` : `India's price is at its 6-month high`)
+          : `India's price is ${pct >= 0 ? 'up' : 'down'} ${trendPct}% over the last 30 days`;
+        insightEl.textContent = `${trend}. Today ${cheaperNow} is cheaper by ${fmtV(Math.abs(gap))}.`;
+      }
     }
 
     function renderCalculator() {
@@ -1144,7 +1267,7 @@
         });
         renderChart();
       }));
-      document.getElementById('showUsSpotToggle').addEventListener('change', (e) => { state.showUsSpotLine = e.target.checked; renderChart(); });
+      document.getElementById('showUsSpotToggle').addEventListener('change', (e) => { state.showUsSpotLine = e.target.checked; renderAll(); });
 
       document.getElementById('calcGramsInput').addEventListener('input', (e) => { state.calcGrams = parseFloat(e.target.value) || 1; renderCalculator(); });
       document.getElementById('calcUsMakingRange').addEventListener('input', (e) => { state.calcUsMakingPct = parseInt(e.target.value, 10); renderCalculator(); });
