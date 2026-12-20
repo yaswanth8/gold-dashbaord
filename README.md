@@ -6,18 +6,20 @@ Compares the cost of gold in the U.S. (with state/city sales tax) and India (wit
 
 ## How the daily update works
 
-`.github/workflows/update-prices.yml` runs every day at 03:30 UTC (9:00 AM IST):
+`.github/workflows/update-prices.yml` runs every day at 12:30 UTC (6:00 PM IST, after IBJA's closing rate):
 
-1. `scripts/update-prices.mjs` fetches U.S. spot gold ([gold-api.com](https://gold-api.com)) and USD→INR ([open.er-api.com](https://open.er-api.com), Frankfurter as backup), then appends today's entry to `data/prices.json`.
+1. `scripts/update-prices.mjs` fetches U.S. spot gold ([gold-api.com](https://gold-api.com)), USD→INR ([open.er-api.com](https://open.er-api.com), Frankfurter as backup) and India's IBJA 22K rate, then appends today's entry to `data/prices.json`.
 2. The workflow commits the data file and redeploys GitHub Pages.
 
 It also redeploys on every push to `main`, and can be run by hand from the **Actions** tab.
 
 ### India price
 
-There is no free, keyless API for Indian retail rates, so the India 22K price is **estimated**: spot × USD→INR × an `indiaPremium` (import duty plus local premium) stored in `data/prices.json`. The site marks it "est.".
+The India 22K price is the **IBJA 916 rate** from [ibjarates.com](https://ibjarates.com), published by the India Bullion and Jewellers Association. It is India's official daily benchmark, pre-GST and before making charges. IBJA publishes on weekdays only, so on weekends and holidays the site shows the last published rate and its date. Jeweller board rates are usually 1–2% above IBJA.
 
-To keep the estimate honest, run the workflow manually (**Actions → Update prices and deploy → Run workflow**) and enter a real quoted 22K rate (₹ per 10 g, pre-GST). That records the real rate and recalibrates the premium for later days.
+If IBJA can't be read (site down or layout changed), the updater falls back to an estimate: spot × USD→INR × `indiaPremium` (recalibrated from every real rate). The site marks that "est.".
+
+To record a specific jeweller's rate instead, run the workflow by hand (**Actions → Update prices and deploy → Run workflow**) and enter the 22K rate in ₹ per 10 g, pre-GST.
 
 ## Local preview
 

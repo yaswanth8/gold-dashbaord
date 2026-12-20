@@ -2,7 +2,7 @@ name: Update prices and deploy
 
 on:
   schedule:
-    - cron: '30 3 * * *'   # 03:30 UTC = 9:00 AM IST / 9:30 PM CST, every day
+    - cron: '30 12 * * *'  # 12:30 UTC = 6:00 PM IST (after IBJA's PM rate) / 6:30 AM Chicago
   workflow_dispatch:
     inputs:
       india_22k_10g:
