@@ -478,6 +478,7 @@
         footerNote: 'Auto-updated daily from public spot-gold and FX data. Latest: {date} (1 USD = ₹{fx}). India rate {src}. Use "Update Rates" to enter your jeweller\'s price.',
         srcEstimate: 'estimated from spot + local premium',
         srcManual: 'from a quoted jeweller rate',
+        srcIbja: 'is the IBJA 22K (916) benchmark of {d}; jeweller board rates often run 1–2% higher',
         customActive: ' Showing your custom rates.',
         estShort: 'est.',
         statPeak: 'Peak', statLow: 'Low', statVsPeak: 'vs. Peak', statMove30: '30-Day Move', statHigh: 'High', statCurrent: 'Current',
@@ -540,6 +541,7 @@
         footerNote: 'ప్రతిరోజూ ఆటోమేటిక్‌గా అప్‌డేట్ అవుతుంది. తాజా: {date} (1 USD = ₹{fx}). భారత్ ధర {src}. మీ జ్యువెలర్ ధర కోసం "ధరలు అప్‌డేట్" వాడండి.',
         srcEstimate: 'స్పాట్ ఆధారిత అంచనా',
         srcManual: 'జ్యువెలర్ ధర ఆధారంగా',
+        srcIbja: '{d} నాటి IBJA 22K (916) బెంచ్‌మార్క్; జ్యువెలర్ ధరలు సాధారణంగా 1–2% ఎక్కువ',
         customActive: ' మీ కస్టమ్ ధరలు చూపిస్తోంది.',
         estShort: 'అంచనా',
         statPeak: 'గరిష్టం', statLow: 'కనిష్టం', statVsPeak: 'గరిష్టం నుండి', statMove30: '30 రోజుల మార్పు', statHigh: 'గరిష్టం', statCurrent: 'ప్రస్తుతం',
@@ -561,7 +563,7 @@
 
     // Published data lives in data/prices.json (updated daily by GitHub Actions).
     // This embedded copy is only used when that file can't be loaded (e.g. opened from disk).
-    const FALLBACK_DATA = {"updatedAt":"2026-12-20T21:00:00Z","latest":{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39225,"in22k10g":116860,"indiaSource":"manual"},"indiaPremium":1.1733,"history":[{"date":"2026-06-15","usSpotOz":4006.58,"fx":94.35,"in22k10g":138320},{"date":"2026-06-20","fx":94.32},{"date":"2026-07-01","fx":95.42},{"date":"2026-07-15","usSpotOz":4041.87,"fx":95.68,"in22k10g":132550},{"date":"2026-07-30","fx":95.68},{"date":"2026-08-14","fx":95.61},{"date":"2026-08-15","usSpotOz":4450.06,"fx":95.43,"in22k10g":143700},{"date":"2026-08-25","fx":93.55},{"date":"2026-09-01","fx":94.96},{"date":"2026-09-15","usSpotOz":4156.22,"fx":95.93,"in22k10g":137100},{"date":"2026-09-30","fx":95.93},{"date":"2026-10-10","fx":96.77},{"date":"2026-10-15","usSpotOz":3874.59,"fx":95.21,"in22k10g":127300},{"date":"2026-10-21","fx":94.31},{"date":"2026-11-02","fx":94.73},{"date":"2026-11-18","fx":93.47},{"date":"2026-11-25","usSpotOz":3589.57,"fx":92.45,"in22k10g":113000},{"date":"2026-11-30","usSpotOz":3626.89,"fx":92.53,"in22k10g":116450},{"date":"2026-12-01","usSpotOz":3606.19,"fx":92.53,"in22k10g":115500},{"date":"2026-12-05","fx":92.97},{"date":"2026-12-06","usSpotOz":3795.53,"fx":92.97,"in22k10g":121000},{"date":"2026-12-11","usSpotOz":3730.72,"fx":92.38,"in22k10g":117800},{"date":"2026-12-14","usSpotOz":3665.91,"fx":92.18,"in22k10g":117760},{"date":"2026-12-15","usSpotOz":3703.58,"fx":92.01,"in22k10g":117250},{"date":"2026-12-16","usSpotOz":3657.77,"fx":92.1,"in22k10g":117100},{"date":"2026-12-17","usSpotOz":3694.41,"fx":92.3,"in22k10g":117000},{"date":"2026-12-18","usSpotOz":3657.77,"fx":92.39,"in22k10g":116760},{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39,"in22k10g":116860}]};
+    const FALLBACK_DATA = {"updatedAt":"2026-12-20T21:00:00Z","latest":{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39225,"in22k10g":114476,"indiaSource":"ibja","indiaRateDate":"2026-12-18"},"indiaPremium":1.1493,"history":[{"date":"2026-06-15","usSpotOz":4006.58,"fx":94.35,"in22k10g":138320},{"date":"2026-06-20","fx":94.32},{"date":"2026-07-01","fx":95.42},{"date":"2026-07-15","usSpotOz":4041.87,"fx":95.68,"in22k10g":132550},{"date":"2026-07-30","fx":95.68},{"date":"2026-08-14","fx":95.61},{"date":"2026-08-15","usSpotOz":4450.06,"fx":95.43,"in22k10g":143700},{"date":"2026-08-25","fx":93.55},{"date":"2026-09-01","fx":94.96},{"date":"2026-09-15","usSpotOz":4156.22,"fx":95.93,"in22k10g":137100},{"date":"2026-09-30","fx":95.93},{"date":"2026-10-10","fx":96.77},{"date":"2026-10-15","usSpotOz":3874.59,"fx":95.21,"in22k10g":127300},{"date":"2026-10-21","fx":94.31},{"date":"2026-11-02","fx":94.73},{"date":"2026-11-18","fx":93.47},{"date":"2026-11-25","usSpotOz":3589.57,"fx":92.45,"in22k10g":113000},{"date":"2026-11-30","usSpotOz":3626.89,"fx":92.53,"in22k10g":116450},{"date":"2026-12-01","usSpotOz":3606.19,"fx":92.53,"in22k10g":115500},{"date":"2026-12-05","fx":92.97},{"date":"2026-12-06","usSpotOz":3795.53,"fx":92.97,"in22k10g":121000},{"date":"2026-12-11","usSpotOz":3730.72,"fx":92.38,"in22k10g":117800},{"date":"2026-12-14","usSpotOz":3665.91,"fx":92.18,"in22k10g":117760},{"date":"2026-12-15","usSpotOz":3703.58,"fx":92.01,"in22k10g":115133},{"date":"2026-12-16","usSpotOz":3657.77,"fx":92.1,"in22k10g":114405},{"date":"2026-12-17","usSpotOz":3694.41,"fx":92.3,"in22k10g":115002},{"date":"2026-12-18","usSpotOz":3657.77,"fx":92.39,"in22k10g":114476},{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39,"in22k10g":114476}]};
     let DATA = FALLBACK_DATA;
     let BASELINE = null;
     const STORAGE_KEY = 'gold_dashboard_custom_rates_v2';
@@ -728,7 +730,7 @@
 
     function applyBaseline() {
       const L = DATA.latest;
-      BASELINE = { fx: L.fx, usSpotOz: L.usSpotOz, in22k10g: L.in22k10g, date: L.date, dateLabel: fmtLongDate(L.date), indiaSource: L.indiaSource || 'estimate' };
+      BASELINE = { fx: L.fx, usSpotOz: L.usSpotOz, in22k10g: L.in22k10g, date: L.date, dateLabel: fmtLongDate(L.date), indiaSource: L.indiaSource || 'estimate', indiaRateDate: L.indiaRateDate || L.date };
     }
 
     // All history rows, with the rates currently on screen as the newest point.
@@ -836,7 +838,9 @@
       document.getElementById('footerNote').textContent = t('footerNote')
         .replace('{date}', BASELINE.dateLabel)
         .replace('{fx}', BASELINE.fx.toFixed(2))
-        .replace('{src}', BASELINE.indiaSource === 'manual' ? t('srcManual') : t('srcEstimate'))
+        .replace('{src}', BASELINE.indiaSource === 'manual' ? t('srcManual')
+          : BASELINE.indiaSource === 'ibja' ? t('srcIbja').replace('{d}', fmtLongDate(BASELINE.indiaRateDate))
+          : t('srcEstimate'))
         + (state.isCustomRates ? t('customActive') : '');
 
       renderChart();
