@@ -1,0 +1,70 @@
+name: Update prices and deploy
+
+on:
+  schedule:
+    - cron: '30 3 * * *'   # 03:30 UTC = 9:00 AM IST / 9:30 PM CST, every day
+  workflow_dispatch:
+    inputs:
+      india_22k_10g:
+        description: 'Optional: today''s real India 22K rate (₹ per 10 g, pre-GST). Recalibrates the India estimate.'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Fetch today's prices
+        env:
+          INDIA_22K_10G: ${{ github.event.inputs.india_22k_10g }}
+        run: node scripts/update-prices.mjs
+      - name: Commit data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/prices.json
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "Update prices $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+  deploy:
+    needs: update
+    if: always() && (needs.update.result == 'success' || needs.update.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: Collect site files
+        run: |
+          mkdir -p _site/data
+          cp index.html _site/
+          cp data/prices.json _site/data/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
