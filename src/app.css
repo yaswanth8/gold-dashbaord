@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Larger base size: every Tailwind rem size scales with it. Telugu script gets a little more. */
+html { font-size: 112.5%; }
+html[lang="te"] { font-size: 118.75%; }
+body {
+  background-color: #FDFBF7;
+  color: #1F1C18;
+  font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
+}
+.gold-gradient {
+  background: linear-gradient(135deg, #2A2115 0%, #4A371B 55%, #7B581E 100%);
+}
+.card-surface {
+  background: #FFFFFF;
+  border: 1px solid #EFE7D8;
+  box-shadow: 0 2px 8px rgba(90, 65, 20, 0.04);
+}
+.pill-active {
+  background-color: #2A2115;
+  color: #FDFBF7;
+  border-color: #2A2115;
+}
+.pill-inactive {
+  background-color: #FFFFFF;
+  color: #4B4338;
+  border-color: #E5D9C3;
+}
+.pill-inactive:hover {
+  background-color: #FAF3DC;
+  border-color: #D9AE47;
+}
+.lang-active {
+  background-color: #D9AE47;
+  color: #1C1917;
+}
+.lang-inactive {
+  background-color: transparent;
+  color: #F5E6C4;
+}
+.lang-inactive:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+input[type="range"] {
+  accent-color: #A6751C;
+}
+.toast-enter { transform: translateY(0); opacity: 1; }
+.toast-hidden { transform: translateY(16px); opacity: 0; pointer-events: none; }
+button, select, input[type="range"], input[type="checkbox"] { cursor: pointer; }
+/* Under 16px, iPhones zoom the whole page when a field is tapped. */
+select, input { font-size: max(1rem, 16px); }
+/* Sideways slides read the graph; up/down still scrolls the page. */
+#mainTrendChart { touch-action: pan-y; cursor: crosshair; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+#mainTrendChart:focus-visible { outline: 2px solid #C49228; outline-offset: 2px; }
