@@ -1,6 +1,6 @@
 # Gold Price Dashboard — U.S. vs. India
 
-Compares the cost of gold in the U.S. (with state/city sales tax) and India (with 3% GST), in English and Telugu, with a 6-month trend chart and a jewellery bill calculator.
+Compares the cost of gold in the U.S. (with state/city sales tax) and India (with 3% GST), in English and Telugu, with an interactive trend graph and a jewellery bill calculator.
 
 **Live site:** https://yaswanth8.github.io/gold-dashbaord/
 
@@ -21,10 +21,20 @@ If IBJA can't be read (site down or layout changed), the updater falls back to a
 
 To record a specific jeweller's rate instead, run the workflow by hand (**Actions → Update prices and deploy → Run workflow**) and enter the 22K rate in ₹ per 10 g, pre-GST.
 
+## Files
+
+- `index.html`: page markup. Text comes from the English/Telugu tables in `assets/app.js` (`data-i18n` attributes).
+- `assets/app.js`: prices, graph and calculator.
+- `assets/app.css`: generated from `src/app.css` and `tailwind.config.js`. After changing styles or class names, rebuild it:
+
+  ```sh
+  npx tailwindcss@3 -i src/app.css -o assets/app.css --minify
+  ```
+
+- `assets/chart.umd.min.js`: [Chart.js](https://www.chartjs.org) 4.6.3.
+
 ## Local preview
 
 ```sh
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
-
-Opening `index.html` directly from disk also works, using the data embedded in the page.

@@ -9,78 +9,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Telugu:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: { sans: ['Inter', 'Noto Sans Telugu', 'system-ui', 'sans-serif'] },
-          colors: {
-            gold: {
-              50: '#FDFBF4',
-              100: '#FAF3DC',
-              200: '#F2E2B0',
-              300: '#E7CB7A',
-              400: '#D9AE47',
-              500: '#C49228',
-              600: '#A6751C',
-              700: '#855A16'
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    /* Larger base size: every Tailwind rem size scales with it. Telugu script gets a little more. */
-    html { font-size: 112.5%; }
-    html[lang="te"] { font-size: 118.75%; }
-    body {
-      background-color: #FDFBF7;
-      color: #1F1C18;
-      font-family: 'Inter', 'Noto Sans Telugu', system-ui, -apple-system, sans-serif;
-    }
-    .gold-gradient {
-      background: linear-gradient(135deg, #2A2115 0%, #4A371B 55%, #7B581E 100%);
-    }
-    .card-surface {
-      background: #FFFFFF;
-      border: 1px solid #EFE7D8;
-      box-shadow: 0 2px 8px rgba(90, 65, 20, 0.04);
-    }
-    .pill-active {
-      background-color: #2A2115;
-      color: #FDFBF7;
-      border-color: #2A2115;
-    }
-    .pill-inactive {
-      background-color: #FFFFFF;
-      color: #4B4338;
-      border-color: #E5D9C3;
-    }
-    .pill-inactive:hover {
-      background-color: #FAF3DC;
-      border-color: #D9AE47;
-    }
-    .lang-active {
-      background-color: #D9AE47;
-      color: #1C1917;
-    }
-    .lang-inactive {
-      background-color: transparent;
-      color: #F5E6C4;
-    }
-    .lang-inactive:hover {
-      background-color: rgba(255, 255, 255, 0.12);
-    }
-    input[type="range"] {
-      accent-color: #A6751C;
-    }
-    .toast-enter { transform: translateY(0); opacity: 1; }
-    .toast-hidden { transform: translateY(16px); opacity: 0; pointer-events: none; }
-  </style>
+  <link rel="stylesheet" href="assets/app.css" />
+  <script defer src="assets/chart.umd.min.js"></script>
+  <script defer src="assets/app.js"></script>
 </head>
 <body class="min-h-screen antialiased">
 
@@ -89,7 +20,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-4 sm:py-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <h1 id="appTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
+          <h1 data-i18n="appTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">
             Gold Price: U.S. vs. India
           </h1>
           <p id="headerRateBadge" class="text-xs sm:text-sm text-gold-200 mt-0.5">
@@ -100,16 +31,16 @@
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <!-- English / Telugu Toggle -->
           <div class="inline-flex items-center p-0.5 rounded-xl bg-white/10 border border-white/20" role="group" aria-label="Language selection">
-            <button type="button" data-lang="en" class="lang-btn lang-active px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">English</button>
-            <button type="button" data-lang="te" class="lang-btn lang-inactive px-2.5 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer">తెలుగు</button>
+            <button type="button" data-lang="en" class="lang-btn lang-active px-2.5 py-1.5 rounded-lg text-xs font-bold transition">English</button>
+            <button type="button" data-lang="te" class="lang-btn lang-inactive px-2.5 py-1.5 rounded-lg text-xs font-bold transition">తెలుగు</button>
           </div>
-          <button id="btnOpenUpdateModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition cursor-pointer">
-            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
-            <span id="txtBtnUpdate">Update Rates</span>
+          <button id="btnOpenUpdateModal" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold text-xs sm:text-sm transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg>
+            <span data-i18n="btnUpdate">Update Rates</span>
           </button>
-          <button id="btnCopySummary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-stone-950 font-semibold text-xs sm:text-sm transition cursor-pointer">
-            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-            <span id="txtBtnCopy">Copy</span>
+          <button id="btnCopySummary" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-gold-400 hover:bg-gold-300 text-stone-950 font-semibold text-xs sm:text-sm transition">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3" /> <circle cx="6" cy="12" r="3" /> <circle cx="18" cy="19" r="3" /> <line x1="8.59" x2="15.42" y1="13.51" y2="17.49" /> <line x1="15.41" x2="8.59" y1="6.51" y2="10.49" /></svg>
+            <span data-i18n="btnCopy">Copy</span>
           </button>
         </div>
       </div>
@@ -123,28 +54,28 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
         <!-- Currency -->
         <div>
-          <label id="lblCurrency" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Currency</label>
+          <label data-i18n="lblCurrency" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Currency</label>
           <div class="grid grid-cols-3 gap-1" role="group" aria-label="Display currency">
-            <button type="button" data-currency="INR" class="currency-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">₹ INR</button>
-            <button type="button" data-currency="USD" class="currency-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">$ USD</button>
-            <button type="button" data-currency="BOTH" id="btnCurrencyBoth" class="currency-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">Both</button>
+            <button type="button" data-currency="INR" class="currency-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition">₹ INR</button>
+            <button type="button" data-currency="USD" class="currency-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition">$ USD</button>
+            <button type="button" data-currency="BOTH" data-i18n="btnBoth" class="currency-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition">Both</button>
           </div>
         </div>
 
         <!-- Karat -->
         <div>
-          <label id="lblKarat" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Karat</label>
+          <label data-i18n="lblKarat" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Karat</label>
           <div class="grid grid-cols-3 gap-1" role="group" aria-label="Gold purity">
-            <button type="button" data-karat="22K" class="karat-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">22K</button>
-            <button type="button" data-karat="24K" class="karat-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">24K</button>
-            <button type="button" data-karat="18K" class="karat-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition cursor-pointer">18K</button>
+            <button type="button" data-karat="22K" class="karat-btn pill-active py-1.5 text-xs font-semibold rounded-lg border transition">22K</button>
+            <button type="button" data-karat="24K" class="karat-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition">24K</button>
+            <button type="button" data-karat="18K" class="karat-btn pill-inactive py-1.5 text-xs font-semibold rounded-lg border transition">18K</button>
           </div>
         </div>
 
         <!-- Weight -->
-        <div>
-          <label id="lblWeight" for="weightSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Weight</label>
-          <select id="weightSelect" class="w-full px-3 py-2.5 text-base sm:text-lg font-bold rounded-xl border-2 border-gold-400 bg-gold-50 text-stone-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-gold-400">
+        <div class="col-span-2 lg:col-span-1">
+          <label data-i18n="lblWeight" for="weightSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">Weight</label>
+          <select id="weightSelect" class="w-full px-3 py-2.5 text-base sm:text-lg font-bold rounded-xl border-2 border-gold-400 bg-gold-50 text-stone-900 focus:outline-none focus:ring-2 focus:ring-gold-400">
             <option value="10" selected>10 Grams</option>
             <option value="1">1 Gram</option>
             <option value="8">8 Grams (1 Sovereign)</option>
@@ -154,51 +85,28 @@
         </div>
 
         <!-- U.S. State (Default Illinois) -->
-        <div>
-          <label id="lblUsState" for="usStateSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">U.S. State Tax</label>
-          <select id="usStateSelect" class="w-full px-2.5 py-1.5 text-xs sm:text-sm font-semibold rounded-lg border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-gold-400">
-            <option value="IL" selected>Illinois (10.25%)</option>
-            <option value="NJ">New Jersey (6.625%)</option>
-            <option value="TX">Texas (8.20%)</option>
-            <option value="CA">California (9.03%)</option>
-            <option value="NY">New York — NYC (8.875%)</option>
-            <option value="GA">Georgia (7.56%)</option>
-            <option value="WA">Washington (9.57%)</option>
-            <option value="FL">Florida (6.98%)</option>
-            <option value="MA">Massachusetts (6.25%)</option>
-            <option value="DE">Delaware (0%)</option>
-            <option value="OR">Oregon (0%)</option>
-            <option value="NH">New Hampshire (0%)</option>
-            <option value="MT">Montana (0%)</option>
-            <option value="CUSTOM">Custom %</option>
-          </select>
+        <div class="col-span-2 lg:col-span-1">
+          <label data-i18n="lblUsState" for="usStateSelect" class="block text-xs font-semibold uppercase tracking-wider text-stone-500 mb-1.5">U.S. State Tax</label>
+          <select id="usStateSelect" class="w-full px-2.5 py-1.5 text-base font-semibold rounded-lg border border-stone-200 bg-white text-stone-800 focus:outline-none focus:ring-2 focus:ring-gold-400"></select>
         </div>
       </div>
 
       <!-- Compact Sub-Row: Illinois Area / Custom Tax + India 3% GST -->
       <div class="mt-3 pt-3 border-t border-stone-100 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex flex-wrap items-center gap-3">
-          <div id="ilCityWrap" class="flex items-center gap-2">
-            <label id="lblIlArea" for="ilCitySelect" class="text-xs font-semibold text-stone-500">IL Area:</label>
-            <select id="ilCitySelect" class="px-2 py-1 text-xs font-semibold rounded-lg border border-stone-200 bg-stone-50 text-stone-800">
-              <option value="arlington_heights" selected>Arlington Heights (10.25%)</option>
-              <option value="schaumburg">Schaumburg (10.25%)</option>
-              <option value="chicago">Chicago / Devon Ave (10.50%)</option>
-              <option value="naperville">Naperville — DuPage (8.00%)</option>
-              <option value="aurora">Aurora (8.50%)</option>
-              <option value="il_avg">IL State Avg (8.98%)</option>
-              <option value="il_bullion">IL Bullion / Coins (0%)</option>
-            </select>
+        <div class="flex flex-wrap items-center gap-3 max-w-full">
+          <div id="ilCityWrap" class="flex flex-wrap items-center gap-2 max-w-full">
+            <label data-i18n="lblIlArea" for="ilCitySelect" class="text-xs font-semibold text-stone-500">IL Area:</label>
+            <select id="ilCitySelect" class="max-w-full px-2 py-1 text-base font-semibold rounded-lg border border-stone-200 bg-stone-50 text-stone-800"></select>
           </div>
           <div id="customTaxWrap" class="hidden flex items-center gap-2">
-            <label id="lblCustomTax" for="customTaxInput" class="text-xs font-semibold text-stone-500">Tax %:</label>
-            <input id="customTaxInput" type="number" min="0" max="15" step="0.125" value="8.25" class="w-20 px-2 py-1 text-xs font-semibold rounded-lg border border-stone-300 bg-white" />
+            <label data-i18n="lblCustomTax" for="customTaxInput" class="text-xs font-semibold text-stone-500">Tax %:</label>
+            <input id="customTaxInput" type="number" min="0" max="15" step="0.125" value="8.25" class="w-24 px-2 py-1 text-base font-semibold rounded-lg border border-stone-300 bg-white" />
           </div>
         </div>
 
-        <label class="inline-flex items-center gap-2 cursor-pointer select-none">
-          <input id="indiaGstToggle" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700 cursor-pointer" />
-          <span id="lblIndiaGstToggle" class="text-xs font-medium text-stone-700">Include India 3% GST (added at checkout)</span>
+        <label class="inline-flex items-center gap-2 select-none">
+          <input id="indiaGstToggle" type="checkbox" checked class="w-4 h-4 rounded accent-amber-700" />
+          <span data-i18n="lblIndiaGstToggle" class="text-xs font-medium text-stone-700">Include India 3% GST (added at checkout)</span>
         </label>
       </div>
     </section>
@@ -209,18 +117,18 @@
       <div class="card-surface rounded-2xl p-5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-indigo-700"><span id="lblUsPrefix">U.S.</span> &bull; <span id="usCardCityName">Arlington Heights, IL</span></p>
+            <p class="text-xs font-bold uppercase tracking-wider text-indigo-700"><span data-i18n="lblUsPrefix">U.S.</span> &bull; <span id="usCardCityName">Arlington Heights, IL</span></p>
             <p id="usCardMeta" class="text-xs text-stone-500 mt-0.5">22K &bull; 10 Grams &bull; 10.25% Tax</p>
           </div>
-          <span id="usWinnerTag" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lower Cost</span>
+          <span id="usWinnerTag" data-i18n="lowerCost" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lower Cost</span>
         </div>
         <div class="mt-3">
           <div id="usPrimaryPrice" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">—</div>
           <div id="usSecondaryPrice" class="text-sm font-semibold text-indigo-700 mt-0.5 min-h-[1.25rem]"></div>
         </div>
         <div class="flex flex-wrap justify-between gap-2 mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
-          <span><span id="lblUsSpot">Spot:</span> <strong id="usBasePrice" class="text-stone-900">—</strong></span>
-          <span><span id="lblUsTaxShort">Tax</span> (<span id="usTaxPctLabel">10.25%</span>): <strong id="usTaxAmount" class="text-stone-900">—</strong></span>
+          <span><span data-i18n="lblUsSpot">Spot:</span> <strong id="usBasePrice" class="text-stone-900">—</strong></span>
+          <span><span data-i18n="lblUsTaxShort">Tax</span> (<span id="usTaxPctLabel">10.25%</span>): <strong id="usTaxAmount" class="text-stone-900">—</strong></span>
           <span><strong id="usPerGram" class="text-stone-900">—</strong></span>
         </div>
       </div>
@@ -229,18 +137,18 @@
       <div class="card-surface rounded-2xl p-5">
         <div class="flex items-center justify-between gap-2">
           <div>
-            <p class="text-xs font-bold uppercase tracking-wider text-amber-800"><span id="lblInPrefix">India</span></p>
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-800"><span id="lblInPrefix" data-i18n="lblInPrefix">India</span></p>
             <p id="inCardMeta" class="text-xs text-stone-500 mt-0.5">22K &bull; 10 Grams &bull; Incl. 3% GST</p>
           </div>
-          <span id="inWinnerTag" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lower Cost</span>
+          <span id="inWinnerTag" data-i18n="lowerCost" class="hidden px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Lower Cost</span>
         </div>
         <div class="mt-3">
           <div id="inPrimaryPrice" class="text-3xl sm:text-4xl font-extrabold tracking-tight text-stone-900">—</div>
           <div id="inSecondaryPrice" class="text-sm font-semibold text-amber-700 mt-0.5 min-h-[1.25rem]"></div>
         </div>
         <div class="flex flex-wrap justify-between gap-2 mt-4 pt-3 border-t border-stone-100 text-xs text-stone-600">
-          <span><span id="lblInBase">Pre-GST:</span> <strong id="inBasePrice" class="text-stone-900">—</strong></span>
-          <span><span id="lblInGstShort">GST</span> (<span id="inGstPctLabel">3%</span>): <strong id="inGstAmount" class="text-stone-900">—</strong></span>
+          <span><span data-i18n="lblInBase">Pre-GST:</span> <strong id="inBasePrice" class="text-stone-900">—</strong></span>
+          <span><span data-i18n="lblInGstShort">GST</span> (<span id="inGstPctLabel">3%</span>): <strong id="inGstAmount" class="text-stone-900">—</strong></span>
           <span><strong id="inPerGram" class="text-stone-900">—</strong></span>
         </div>
       </div>
@@ -249,101 +157,95 @@
     <!-- Slim 1-Line Verdict Strip -->
     <div id="verdictBanner" class="rounded-xl px-4 py-3 border bg-emerald-50 border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
       <div class="flex items-center gap-2 text-sm font-bold text-emerald-950">
-        <i data-lucide="badge-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+        <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76" /> <path d="m16 9-5.5 5.5L8 12" /></svg>
         <span id="verdictHeadline">Loading comparison...</span>
       </div>
       <span id="verdictSavingsBadge" class="text-sm sm:text-base font-extrabold text-emerald-800 shrink-0"></span>
     </div>
 
-    <!-- MIDDLE HERO: Price Trend Graph -->
+    <!-- Price trend graph -->
     <section class="card-surface rounded-2xl p-5">
-      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
-        <div>
-          <h2 id="lblTrendsTitle" class="text-lg sm:text-xl font-bold text-stone-900">Price Trend Graph</h2>
-          <p id="chartSubtitle" class="text-sm text-stone-500 mt-0.5"></p>
-        </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button type="button" data-chart-tab="6m" id="tab6m" class="chart-tab-btn pill-active px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">Past 6 Months</button>
-          <button type="button" data-chart-tab="weeks" id="tabWeeks" class="chart-tab-btn pill-inactive px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">Last 30 Days</button>
-          <button type="button" data-chart-tab="fx" id="tabFx" class="chart-tab-btn pill-inactive px-3 py-2 text-sm font-semibold rounded-lg border transition cursor-pointer">USD / INR</button>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-3">
+        <h2 data-i18n="lblTrendsTitle" class="text-lg sm:text-xl font-bold text-stone-900">Price Trend Graph</h2>
+        <div class="flex gap-1.5" role="group" data-i18n-label="lblTrendsTitle">
+          <button type="button" data-chart-metric="gold" data-i18n="metricGold" class="pill-active px-3 py-2 text-sm font-semibold rounded-lg border transition">Gold price</button>
+          <button type="button" data-chart-metric="fx" data-i18n="metricFx" class="pill-inactive px-3 py-2 text-sm font-semibold rounded-lg border transition">USD / INR</button>
         </div>
       </div>
 
       <!-- One-sentence takeaway -->
-      <p id="chartInsight" class="text-base sm:text-lg font-semibold text-stone-900 mb-1"></p>
-      <p id="chartHint" class="text-sm text-stone-500 mb-3"></p>
+      <p id="chartInsight" class="text-base sm:text-lg font-semibold text-stone-900 mb-3"></p>
 
-      <!-- Legend -->
-      <div id="chartOptionsBar" class="flex flex-wrap items-center justify-between gap-2 mb-3 text-sm text-stone-600">
-        <div class="flex flex-wrap items-center gap-4 font-medium">
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-600 inline-block"></span> <span id="lblLegendIn">India</span> (<span id="legendInTax">3% GST</span>)</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span> <span id="lblLegendUs">U.S.</span> (<span id="legendUsTax">10.25% Tax</span>)</span>
-          <span id="legendUsSpotWrap" class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> <span id="lblLegendSpot">U.S. Spot (0%)</span></span>
-        </div>
-        <label class="inline-flex items-center gap-1.5 cursor-pointer text-sm text-stone-600">
-          <input id="showUsSpotToggle" type="checkbox" class="w-4 h-4 accent-emerald-600 cursor-pointer" />
-          <span id="lblShowSpotToggle">Pre-Tax Line</span>
-        </label>
+      <div class="flex gap-1.5 mb-3" role="group" data-i18n-label="lblRange">
+        <button type="button" data-chart-range="1m" data-i18n="range1m" class="pill-inactive flex-1 sm:flex-none px-3 py-2 text-sm font-semibold rounded-lg border transition">1 month</button>
+        <button type="button" data-chart-range="3m" data-i18n="range3m" class="pill-inactive flex-1 sm:flex-none px-3 py-2 text-sm font-semibold rounded-lg border transition">3 months</button>
+        <button type="button" data-chart-range="6m" data-i18n="range6m" class="pill-active flex-1 sm:flex-none px-3 py-2 text-sm font-semibold rounded-lg border transition">6 months</button>
+        <!-- Shown once there is more than about 6 months of history -->
+        <button type="button" data-chart-range="1y" data-i18n="range1y" class="hidden pill-inactive flex-1 sm:flex-none px-3 py-2 text-sm font-semibold rounded-lg border transition">1 year</button>
       </div>
 
-      <!-- Fixed-height chart container -->
+      <!-- Prices on the selected day; follows the finger, mouse or arrow keys -->
+      <div class="rounded-xl bg-gold-50 border border-gold-200 px-4 py-3 mb-2" aria-live="polite">
+        <div class="flex items-center justify-between gap-2 min-h-[2.25rem]">
+          <p id="readoutDate" class="text-base font-bold text-stone-900"></p>
+          <button id="btnChartToday" type="button" data-i18n="backToToday" class="invisible px-3 py-1.5 text-sm font-semibold rounded-lg border border-gold-400 bg-white text-stone-800">Back to today</button>
+        </div>
+        <div id="readoutValues" class="grid grid-cols-[auto_1fr] items-end gap-x-5 gap-y-1 mt-1"></div>
+        <p id="readoutDiff" class="text-sm font-semibold text-stone-700 mt-1.5 min-h-[1.25rem]"></p>
+      </div>
+
       <div class="relative h-80 sm:h-96 w-full">
-        <canvas id="mainTrendChart"></canvas>
+        <canvas id="mainTrendChart" tabindex="0" role="img" data-i18n-label="chartHint" class="rounded-lg"></canvas>
       </div>
+      <p data-i18n="chartHint" class="text-sm text-stone-500 mt-2"></p>
 
-      <!-- Compact 3-Stat Strip -->
-      <div class="grid grid-cols-3 gap-2.5 mt-4 pt-3.5 border-t border-stone-100 text-center sm:text-left">
-        <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-xs font-semibold text-stone-500" id="stat1Label">6M Peak</p>
-          <p class="text-sm sm:text-base font-bold text-stone-900 mt-0.5" id="stat1Value">—</p>
-        </div>
-        <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-xs font-semibold text-stone-500" id="stat2Label">6M Low</p>
-          <p class="text-sm sm:text-base font-bold text-stone-900 mt-0.5" id="stat2Value">—</p>
-        </div>
-        <div class="rounded-xl bg-stone-50 p-2.5 sm:p-3">
-          <p class="text-xs font-semibold text-stone-500" id="stat3Label">vs. Aug Peak</p>
-          <p class="text-sm sm:text-base font-bold text-emerald-700 mt-0.5" id="stat3Value">—</p>
-        </div>
+      <!-- Legend: tap a name to hide or show its line -->
+      <div id="chartLegend" class="flex flex-wrap gap-2 mt-3"></div>
+
+      <!-- Tap High or Low to jump to that day -->
+      <div class="grid grid-cols-3 gap-2 mt-4 pt-3.5 border-t border-stone-100">
+        <button type="button" id="statHigh" class="text-left rounded-xl bg-stone-50 hover:bg-gold-100 p-2 sm:p-3"></button>
+        <button type="button" id="statLow" class="text-left rounded-xl bg-stone-50 hover:bg-gold-100 p-2 sm:p-3"></button>
+        <div id="statChange" class="rounded-xl bg-stone-50 p-2 sm:p-3"></div>
       </div>
     </section>
 
     <!-- Compact Jewellery Bill Calculator (Gold + Making + Checkout Tax/GST) -->
     <section class="card-surface rounded-2xl p-5">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-        <h2 id="lblCalcTitle" class="text-base sm:text-lg font-bold text-stone-900">Final Bill Calculator (with Making &amp; Checkout Tax/GST)</h2>
+        <h2 data-i18n="lblCalcTitle" class="text-base sm:text-lg font-bold text-stone-900">Final Bill Calculator (with Making &amp; Checkout Tax/GST)</h2>
         <div class="flex flex-wrap gap-1.5">
-          <button type="button" data-preset-grams="8" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">8g</button>
-          <button type="button" data-preset-grams="20" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">20g</button>
-          <button type="button" data-preset-grams="40" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">40g</button>
-          <button type="button" data-preset-grams="80" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700 cursor-pointer">80g</button>
+          <button type="button" data-preset-grams="8" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700">8g</button>
+          <button type="button" data-preset-grams="20" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700">20g</button>
+          <button type="button" data-preset-grams="40" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700">40g</button>
+          <button type="button" data-preset-grams="80" class="preset-gram-btn px-3.5 py-2 text-sm font-semibold rounded-lg border border-stone-200 bg-stone-50 hover:bg-gold-100 text-stone-700">80g</button>
         </div>
       </div>
 
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 p-3.5 rounded-xl bg-gold-50/70 border border-gold-200/60 mb-4">
         <div>
-          <label id="lblCalcGrams" for="calcGramsInput" class="block text-xs font-semibold text-stone-700 mb-1">Grams</label>
+          <label data-i18n="lblCalcGrams" for="calcGramsInput" class="block text-xs font-semibold text-stone-700 mb-1">Grams</label>
           <input id="calcGramsInput" type="number" inputmode="decimal" min="1" max="1000" step="1" value="20" class="w-full px-3 py-2.5 text-base sm:text-lg font-bold rounded-xl border-2 border-gold-400 bg-white" />
         </div>
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <label id="lblCalcUsMake" for="calcUsMakingRange" class="text-stone-700">U.S. Making</label>
+            <label data-i18n="lblCalcUsMake" for="calcUsMakingRange" class="text-stone-700">U.S. Making</label>
             <span id="calcUsMakingLabel" class="text-indigo-700 font-bold">10%</span>
           </div>
-          <input id="calcUsMakingRange" type="range" min="0" max="25" step="1" value="10" class="w-full mt-1.5 cursor-pointer" />
+          <input id="calcUsMakingRange" type="range" min="0" max="25" step="1" value="10" class="w-full mt-1.5" />
         </div>
         <div>
           <div class="flex justify-between text-xs font-semibold mb-1">
-            <label id="lblCalcInMake" for="calcInMakingRange" class="text-stone-700">India Making</label>
+            <label data-i18n="lblCalcInMake" for="calcInMakingRange" class="text-stone-700">India Making</label>
             <span id="calcInMakingLabel" class="text-amber-700 font-bold">12%</span>
           </div>
-          <input id="calcInMakingRange" type="range" min="0" max="25" step="1" value="12" class="w-full mt-1.5 cursor-pointer" />
+          <input id="calcInMakingRange" type="range" min="0" max="25" step="1" value="12" class="w-full mt-1.5" />
         </div>
         <div>
-          <label id="lblCalcGstMode" for="indiaGstModeSelect" class="block text-xs font-semibold text-stone-700 mb-1">India GST Type</label>
-          <select id="indiaGstModeSelect" class="w-full px-2 py-1.5 text-xs font-semibold rounded-lg border border-stone-300 bg-white">
-            <option value="composite" selected>3% on Total (Ready-Made)</option>
-            <option value="split">3% Gold + 5% Making</option>
+          <label data-i18n="lblCalcGstMode" for="indiaGstModeSelect" class="block text-xs font-semibold text-stone-700 mb-1">India GST Type</label>
+          <select id="indiaGstModeSelect" class="w-full px-2 py-1.5 text-base font-semibold rounded-lg border border-stone-300 bg-white">
+            <option value="composite" data-i18n="gstOptComposite">3% on Total (Ready-Made)</option>
+            <option value="split" data-i18n="gstOptSplit">3% Gold + 5% Making</option>
           </select>
         </div>
       </div>
@@ -351,27 +253,27 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm">
         <div class="rounded-xl border border-indigo-100 bg-indigo-50/30 p-3.5 space-y-1.5">
           <div class="flex justify-between font-bold text-indigo-950 pb-1 border-b border-indigo-100">
-            <span><span id="lblUsBillTitle">U.S. Bill</span> (<span id="calcUsCityLabel">Arlington Heights</span>)</span>
+            <span><span data-i18n="lblUsBillTitle">U.S. Bill</span> (<span id="calcUsCityLabel">Arlington Heights</span>)</span>
             <span id="calcUsKaratWeight">22K • 20g</span>
           </div>
-          <div class="flex justify-between text-stone-600"><span id="lblUsBillGold">Gold Value</span><span id="calcUsGoldVal" class="font-semibold text-stone-900">—</span></div>
-          <div class="flex justify-between text-stone-600"><span><span id="lblUsBillMake">Making</span> (<span id="calcUsMakePctText">10%</span>)</span><span id="calcUsMakeVal" class="font-semibold text-stone-900">—</span></div>
-          <div class="flex justify-between text-stone-600"><span><span id="lblUsBillTax">Sales Tax</span> (<span id="calcUsTaxPctText">10.25%</span>)</span><span id="calcUsTaxVal" class="font-semibold text-stone-900">—</span></div>
+          <div class="flex justify-between text-stone-600"><span data-i18n="lblUsBillGold">Gold Value</span><span id="calcUsGoldVal" class="font-semibold text-stone-900">—</span></div>
+          <div class="flex justify-between text-stone-600"><span><span data-i18n="lblUsBillMake">Making</span> (<span id="calcUsMakePctText">10%</span>)</span><span id="calcUsMakeVal" class="font-semibold text-stone-900">—</span></div>
+          <div class="flex justify-between text-stone-600"><span><span data-i18n="lblUsBillTax">Sales Tax</span> (<span id="calcUsTaxPctText">10.25%</span>)</span><span id="calcUsTaxVal" class="font-semibold text-stone-900">—</span></div>
           <div class="flex justify-between pt-2 border-t border-indigo-200/70 text-sm sm:text-base font-extrabold text-indigo-950">
-            <span id="lblUsBillTotal">Final U.S. Total</span><span id="calcUsTotal">—</span>
+            <span data-i18n="lblUsBillTotal">Final U.S. Total</span><span id="calcUsTotal">—</span>
           </div>
         </div>
 
         <div class="rounded-xl border border-amber-200/80 bg-amber-50/30 p-3.5 space-y-1.5">
           <div class="flex justify-between font-bold text-amber-950 pb-1 border-b border-amber-200/60">
-            <span id="lblInBillTitle">India Bill</span>
+            <span data-i18n="lblInBillTitle">India Bill</span>
             <span id="calcInKaratWeight">22K • 20g</span>
           </div>
-          <div class="flex justify-between text-stone-600"><span id="lblInBillGold">Gold Value</span><span id="calcInGoldVal" class="font-semibold text-stone-900">—</span></div>
-          <div class="flex justify-between text-stone-600"><span><span id="lblInBillMake">Making</span> (<span id="calcInMakePctText">12%</span>)</span><span id="calcInMakeVal" class="font-semibold text-stone-900">—</span></div>
+          <div class="flex justify-between text-stone-600"><span data-i18n="lblInBillGold">Gold Value</span><span id="calcInGoldVal" class="font-semibold text-stone-900">—</span></div>
+          <div class="flex justify-between text-stone-600"><span><span data-i18n="lblInBillMake">Making</span> (<span id="calcInMakePctText">12%</span>)</span><span id="calcInMakeVal" class="font-semibold text-stone-900">—</span></div>
           <div class="flex justify-between text-stone-600"><span id="calcInTaxLabel">Checkout GST (3%)</span><span id="calcInTaxVal" class="font-semibold text-stone-900">—</span></div>
           <div class="flex justify-between pt-2 border-t border-amber-200/80 text-sm sm:text-base font-extrabold text-amber-950">
-            <span id="lblInBillTotal">Final India Total</span><span id="calcInTotal">—</span>
+            <span data-i18n="lblInBillTotal">Final India Total</span><span id="calcInTotal">—</span>
           </div>
         </div>
       </div>
@@ -391,42 +293,34 @@
   <div id="updateModal" class="hidden fixed inset-0 z-50 bg-stone-950/50 flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200">
       <div class="flex items-center justify-between mb-4">
-        <h3 id="modalTitle" class="text-base sm:text-lg font-bold text-stone-900">Update Live Gold &amp; FX Rates</h3>
-        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100 cursor-pointer" aria-label="Close modal">
-          <i data-lucide="x" class="w-5 h-5"></i>
+        <h3 data-i18n="modalTitle" class="text-base sm:text-lg font-bold text-stone-900">Update Live Gold &amp; FX Rates</h3>
+        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg text-stone-400 hover:text-stone-700 hover:bg-stone-100" aria-label="Close modal">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg>
         </button>
       </div>
 
-      <div class="p-3 rounded-xl bg-indigo-50/70 border border-indigo-100 mb-4 flex items-center justify-between gap-3">
-        <div>
-          <p id="modalFxBoxTitle" class="text-xs font-bold text-indigo-950">Fetch Latest USD / INR</p>
-          <p id="fxFetchStatus" class="text-xs text-indigo-700 mt-0.5">Pulls current public exchange rate.</p>
-        </div>
-        <button id="btnFetchLiveFx" type="button" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 cursor-pointer">
-          Fetch FX
-        </button>
-      </div>
+      <p data-i18n="modalNote" class="text-sm text-stone-600 mb-4"></p>
 
       <div class="space-y-3">
         <div>
-          <label id="lblModalFx" for="inputFxRate" class="block text-xs font-semibold text-stone-700 mb-1">USD to INR (₹ per $1)</label>
-          <input id="inputFxRate" type="number" step="0.01" min="50" max="150" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-stone-300" />
+          <label data-i18n="lblModalFx" for="inputFxRate" class="block text-xs font-semibold text-stone-700 mb-1">USD to INR (₹ per $1)</label>
+          <input id="inputFxRate" type="number" step="0.01" min="50" max="150" class="w-full px-3 py-2 text-base font-bold rounded-xl border border-stone-300" />
         </div>
         <div>
-          <label id="lblModalUsOz" for="inputUsSpotOz" class="block text-xs font-semibold text-stone-700 mb-1">U.S. 24K Spot Gold ($ / Troy Oz)</label>
-          <input id="inputUsSpotOz" type="number" step="0.01" min="1000" max="20000" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-stone-300" />
+          <label data-i18n="lblModalUsOz" for="inputUsSpotOz" class="block text-xs font-semibold text-stone-700 mb-1">U.S. 24K Spot Gold ($ / Troy Oz)</label>
+          <input id="inputUsSpotOz" type="number" step="0.01" min="1000" max="20000" class="w-full px-3 py-2 text-base font-bold rounded-xl border border-stone-300" />
         </div>
         <div>
-          <label id="lblModalIn10g" for="inputIndia22k10g" class="block text-xs font-semibold text-stone-700 mb-1">India 22K Gold (₹ / 10 Grams, Pre-GST)</label>
-          <input id="inputIndia22k10g" type="number" step="10" min="10000" max="500000" class="w-full px-3 py-2 text-sm font-bold rounded-xl border border-stone-300" />
+          <label data-i18n="lblModalIn10g" for="inputIndia22k10g" class="block text-xs font-semibold text-stone-700 mb-1">India 22K Gold (₹ / 10 Grams, Pre-GST)</label>
+          <input id="inputIndia22k10g" type="number" step="10" min="10000" max="500000" class="w-full px-3 py-2 text-base font-bold rounded-xl border border-stone-300" />
         </div>
       </div>
 
       <div class="flex items-center justify-between gap-2 mt-5 pt-4 border-t border-stone-100">
-        <button id="btnResetRates" type="button" class="px-3 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-xl cursor-pointer">Reset to Latest</button>
+        <button id="btnResetRates" data-i18n="btnReset" type="button" class="px-3 py-2 text-xs font-semibold text-stone-600 hover:bg-stone-100 rounded-xl">Reset to Latest</button>
         <div class="flex gap-2">
-          <button id="btnCancelModal" type="button" class="px-3 py-2 text-xs font-semibold text-stone-600 border border-stone-200 rounded-xl hover:bg-stone-50 cursor-pointer">Cancel</button>
-          <button id="btnSaveRates" type="button" class="px-4 py-2 text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white rounded-xl cursor-pointer">Save</button>
+          <button id="btnCancelModal" data-i18n="btnCancel" type="button" class="px-3 py-2 text-xs font-semibold text-stone-600 border border-stone-200 rounded-xl hover:bg-stone-50">Cancel</button>
+          <button id="btnSaveRates" data-i18n="btnSave" type="button" class="px-4 py-2 text-xs font-semibold bg-stone-900 hover:bg-stone-800 text-white rounded-xl">Save</button>
         </div>
       </div>
     </div>
@@ -434,889 +328,9 @@
 
   <!-- Toast -->
   <div id="toast" class="toast-hidden fixed bottom-5 right-5 z-50 bg-stone-900 text-white px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 transition-all duration-200">
-    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <svg class="w-4 h-4 text-emerald-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <path d="m16 9-5.5 5.5L8 12" /></svg>
     <span id="toastMessage">Copied!</span>
   </div>
 
-  <script>
-    const I18N = {
-      en: {
-        appTitle: 'Gold Price: U.S. vs. India',
-        btnUpdate: 'Update Rates',
-        btnCopy: 'Copy',
-        lblCurrency: 'Currency',
-        btnBoth: 'Both',
-        lblKarat: 'Karat',
-        lblWeight: 'Weight',
-        lblUsState: 'U.S. State Tax',
-        lblIlArea: 'IL Area:',
-        lblCustomTax: 'Tax %:',
-        lblIndiaGstToggle: 'Include India 3% GST (added at checkout)',
-        lblUsPrefix: 'U.S.',
-        lblInPrefix: 'India',
-        lowerCost: 'Lower Cost',
-        lblUsSpot: 'Spot:',
-        lblUsTaxShort: 'Tax',
-        lblInBase: 'Pre-GST:',
-        lblInGstShort: 'GST',
-        preGst: 'Pre-GST',
-        lblTrendsTitle: 'Price Trend Graph',
-        tab6m: 'Past 6 Months',
-        tabWeeks: 'Last 30 Days',
-        tabFx: 'USD / INR',
-        lblLegendSpot: 'U.S. Spot (0%)',
-        lblShowSpotToggle: 'Show U.S. price before tax',
-        lblCalcTitle: 'Final Bill Calculator (with Making & Checkout Tax/GST)',
-        lblCalcGrams: 'Grams',
-        lblCalcUsMake: 'U.S. Making',
-        lblCalcInMake: 'India Making',
-        lblCalcGstMode: 'India GST Type',
-        lblUsBillTitle: 'U.S. Bill',
-        lblUsBillGold: 'Gold Value',
-        lblUsBillMake: 'Making',
-        lblUsBillTax: 'Sales Tax',
-        lblUsBillTotal: 'Final U.S. Total',
-        lblInBillTitle: 'India Bill',
-        lblInBillGold: 'Gold Value',
-        lblInBillMake: 'Making',
-        lblInBillTotal: 'Final India Total',
-        gstCompLabel: 'Checkout GST (3% Total)',
-        gstSplitLabel: 'Checkout GST (3% Gold + 5% Making)',
-        footerNote: 'Auto-updated daily from public spot-gold and FX data. Latest: {date} (1 USD = ₹{fx}). India rate {src}. Use "Update Rates" to enter your jeweller\'s price.',
-        srcEstimate: 'estimated from spot + local premium',
-        srcManual: 'from a quoted jeweller rate',
-        srcIbja: 'is the IBJA 22K (916) benchmark of {d}; jeweller board rates often run 1–2% higher',
-        customActive: ' Showing your custom rates.',
-        estShort: 'est.',
-        statPeak: 'Peak', statLow: 'Low', statVsPeak: 'vs. Peak', statMove30: '30-Day Move', statHigh: 'High', statCurrent: 'Current',
-        modalTitle: 'Update Live Gold & FX Rates',
-        modalFxBoxTitle: 'Fetch Latest USD / INR',
-        fxFetchIdle: 'Pulls current public exchange rate.',
-        btnFetchFx: 'Fetch FX',
-        lblModalFx: 'USD to INR (₹ per $1)',
-        lblModalUsOz: 'U.S. 24K Spot Gold ($ / Troy Oz)',
-        lblModalIn10g: 'India 22K Gold (₹ / 10 Grams, Pre-GST)',
-        btnReset: 'Reset to Latest',
-        btnCancel: 'Cancel',
-        btnSave: 'Save',
-        toastCopied: 'Summary copied!',
-        toastSaved: 'Rates updated!',
-        toastReset: 'Restored the latest published rates.'
-      },
-      te: {
-        appTitle: 'బంగారం ధర: అమెరికా vs. భారత్',
-        btnUpdate: 'ధరలు అప్‌డేట్',
-        btnCopy: 'కాపీ',
-        lblCurrency: 'కరెన్సీ',
-        btnBoth: 'రెండూ',
-        lblKarat: 'క్యారెట్',
-        lblWeight: 'బరువు',
-        lblUsState: 'U.S. రాష్ట్రం టాక్స్',
-        lblIlArea: 'IL ప్రాంతం:',
-        lblCustomTax: 'టాక్స్ %:',
-        lblIndiaGstToggle: 'భారత్ 3% GST (చెకౌట్ వద్ద) చేర్చండి',
-        lblUsPrefix: 'అమెరికా',
-        lblInPrefix: 'భారత్',
-        lowerCost: 'తక్కువ ధర',
-        lblUsSpot: 'స్పాట్:',
-        lblUsTaxShort: 'టాక్స్',
-        lblInBase: 'GST ముందు:',
-        lblInGstShort: 'GST',
-        preGst: 'GST ముందు',
-        lblTrendsTitle: 'ధరల ట్రెండ్ గ్రాఫ్',
-        tab6m: 'గత 6 నెలలు',
-        tabWeeks: 'గత 30 రోజులు',
-        tabFx: 'డాలర్ / రూపాయి',
-        lblLegendSpot: 'US స్పాట్ (0%)',
-        lblShowSpotToggle: 'పన్ను ముందు U.S. ధర చూపించు',
-        lblCalcTitle: 'తుది బిల్లు కాలిక్యులేటర్ (తయారీ + టాక్స్ / GST)',
-        lblCalcGrams: 'గ్రాములు',
-        lblCalcUsMake: 'US తయారీ',
-        lblCalcInMake: 'భారత్ తయారీ',
-        lblCalcGstMode: 'భారత్ GST రకం',
-        lblUsBillTitle: 'అమెరికా బిల్లు',
-        lblUsBillGold: 'బంగారం విలువ',
-        lblUsBillMake: 'తయారీ ఛార్జీ',
-        lblUsBillTax: 'సేల్స్ టాక్స్',
-        lblUsBillTotal: 'అమెరికా మొత్తం',
-        lblInBillTitle: 'భారత్ బిల్లు',
-        lblInBillGold: 'బంగారం విలువ',
-        lblInBillMake: 'తయారీ ఛార్జీ',
-        lblInBillTotal: 'భారత్ మొత్తం',
-        gstCompLabel: 'చెకౌట్ GST (మొత్తం 3%)',
-        gstSplitLabel: 'చెకౌట్ GST (బంగారం 3% + తయారీ 5%)',
-        footerNote: 'ప్రతిరోజూ ఆటోమేటిక్‌గా అప్‌డేట్ అవుతుంది. తాజా: {date} (1 USD = ₹{fx}). భారత్ ధర {src}. మీ జ్యువెలర్ ధర కోసం "ధరలు అప్‌డేట్" వాడండి.',
-        srcEstimate: 'స్పాట్ ఆధారిత అంచనా',
-        srcManual: 'జ్యువెలర్ ధర ఆధారంగా',
-        srcIbja: '{d} నాటి IBJA 22K (916) బెంచ్‌మార్క్; జ్యువెలర్ ధరలు సాధారణంగా 1–2% ఎక్కువ',
-        customActive: ' మీ కస్టమ్ ధరలు చూపిస్తోంది.',
-        estShort: 'అంచనా',
-        statPeak: 'గరిష్టం', statLow: 'కనిష్టం', statVsPeak: 'గరిష్టం నుండి', statMove30: '30 రోజుల మార్పు', statHigh: 'గరిష్టం', statCurrent: 'ప్రస్తుతం',
-        modalTitle: 'లైవ్ బంగారం & డాలర్ ధరల అప్‌డేట్',
-        modalFxBoxTitle: 'తాజా డాలర్ / రూపాయి రేటు',
-        fxFetchIdle: 'తాజా ఎక్స్ఛేంజ్ రేటును తీసుకుంటుంది.',
-        btnFetchFx: 'రేటు పొందు',
-        lblModalFx: 'డాలర్ నుండి రూపాయి ($1 కు ₹)',
-        lblModalUsOz: 'అమెరికా 24K స్పాట్ ($ / ఔన్స్)',
-        lblModalIn10g: 'భారత్ 22K ధర (10 గ్రాములకు ₹, GST ముందు)',
-        btnReset: 'తాజా ధరలకు రీసెట్',
-        btnCancel: 'రద్దు',
-        btnSave: 'సేవ్',
-        toastCopied: 'సారాంశం కాపీ అయింది!',
-        toastSaved: 'కొత్త ధరలు అప్‌డేట్ అయ్యాయి!',
-        toastReset: 'తాజా ధరలకు రీసెట్ అయింది.'
-      }
-    };
-
-    // Published data lives in data/prices.json (updated daily by GitHub Actions).
-    // This embedded copy is only used when that file can't be loaded (e.g. opened from disk).
-    const FALLBACK_DATA = {"updatedAt":"2026-12-20T21:00:00Z","latest":{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39225,"in22k10g":114476,"indiaSource":"ibja","indiaRateDate":"2026-12-18"},"indiaPremium":1.1493,"history":[{"date":"2026-06-15","usSpotOz":4006.58,"fx":94.35,"in22k10g":138320},{"date":"2026-06-20","fx":94.32},{"date":"2026-07-01","fx":95.42},{"date":"2026-07-15","usSpotOz":4041.87,"fx":95.68,"in22k10g":132550},{"date":"2026-07-30","fx":95.68},{"date":"2026-08-14","fx":95.61},{"date":"2026-08-15","usSpotOz":4450.06,"fx":95.43,"in22k10g":143700},{"date":"2026-08-25","fx":93.55},{"date":"2026-09-01","fx":94.96},{"date":"2026-09-15","usSpotOz":4156.22,"fx":95.93,"in22k10g":137100},{"date":"2026-09-30","fx":95.93},{"date":"2026-10-10","fx":96.77},{"date":"2026-10-15","usSpotOz":3874.59,"fx":95.21,"in22k10g":127300},{"date":"2026-10-21","fx":94.31},{"date":"2026-11-02","fx":94.73},{"date":"2026-11-18","fx":93.47},{"date":"2026-11-25","usSpotOz":3589.57,"fx":92.45,"in22k10g":113000},{"date":"2026-11-30","usSpotOz":3626.89,"fx":92.53,"in22k10g":116450},{"date":"2026-12-01","usSpotOz":3606.19,"fx":92.53,"in22k10g":115500},{"date":"2026-12-05","fx":92.97},{"date":"2026-12-06","usSpotOz":3795.53,"fx":92.97,"in22k10g":121000},{"date":"2026-12-11","usSpotOz":3730.72,"fx":92.38,"in22k10g":117800},{"date":"2026-12-14","usSpotOz":3665.91,"fx":92.18,"in22k10g":117760},{"date":"2026-12-15","usSpotOz":3703.58,"fx":92.01,"in22k10g":115133},{"date":"2026-12-16","usSpotOz":3657.77,"fx":92.1,"in22k10g":114405},{"date":"2026-12-17","usSpotOz":3694.41,"fx":92.3,"in22k10g":115002},{"date":"2026-12-18","usSpotOz":3657.77,"fx":92.39,"in22k10g":114476},{"date":"2026-12-20","usSpotOz":3657.85,"fx":92.39,"in22k10g":114476}]};
-    let DATA = FALLBACK_DATA;
-    let BASELINE = null;
-    const STORAGE_KEY = 'gold_dashboard_custom_rates_v2';
-    const LANG_KEY = 'gold_dashboard_lang_v1';
-    const TROY_OZ_G = 31.1034768;
-
-    const US_STATES = {
-      IL: { name: 'Illinois', short: 'Illinois', rate: 10.25 },
-      NJ: { name: 'New Jersey', short: 'New Jersey', rate: 6.625 },
-      TX: { name: 'Texas', short: 'Texas', rate: 8.20 },
-      CA: { name: 'California', short: 'California', rate: 9.03 },
-      NY: { name: 'New York (NYC)', short: 'NYC', rate: 8.875 },
-      GA: { name: 'Georgia', short: 'Georgia', rate: 7.56 },
-      WA: { name: 'Washington', short: 'Washington', rate: 9.57 },
-      FL: { name: 'Florida', short: 'Florida', rate: 6.98 },
-      MA: { name: 'Massachusetts', short: 'Massachusetts', rate: 6.25 },
-      DE: { name: 'Delaware', short: 'Delaware', rate: 0.00 },
-      OR: { name: 'Oregon', short: 'Oregon', rate: 0.00 },
-      NH: { name: 'New Hampshire', short: 'New Hampshire', rate: 0.00 },
-      MT: { name: 'Montana', short: 'Montana', rate: 0.00 },
-      CUSTOM: { name: 'Custom U.S.', short: 'Custom U.S.', rate: 8.25 }
-    };
-
-    const IL_AREAS = {
-      arlington_heights: { name: 'Arlington Heights, IL', short: 'Arlington Heights', rate: 10.25 },
-      schaumburg:        { name: 'Schaumburg, IL',        short: 'Schaumburg',        rate: 10.25 },
-      chicago:           { name: 'Chicago / Devon Ave, IL', short: 'Chicago',         rate: 10.50 },
-      naperville:        { name: 'Naperville, IL',        short: 'Naperville',        rate: 8.00 },
-      aurora:            { name: 'Aurora, IL',            short: 'Aurora',            rate: 8.50 },
-      il_avg:            { name: 'Illinois Avg',          short: 'Illinois Avg',      rate: 8.98 },
-      il_bullion:        { name: 'IL Bullion (Exempt)',   short: 'IL Bullion',        rate: 0.00 }
-    };
-
-    const KARAT_PURITY = { '24K': 1.0, '22K': 22 / 24, '18K': 18 / 24 };
-    const KARAT_FACTOR_FROM_22K = { '22K': 1.0, '24K': 24 / 22, '18K': 18 / 22 };
-
-
-
-
-    const state = {
-      lang: 'te',
-      fx: 0,
-      usSpotOz: 0,
-      in22k10g: 0,
-      isCustomRates: false,
-      dateLabel: '',
-      karat: '22K',
-      currencyMode: 'INR',
-      weightGrams: 10,
-      usStateKey: 'IL',
-      ilAreaKey: 'arlington_heights',
-      customTax: 8.25,
-      includeIndiaGst: true,
-      activeChartTab: '6m',
-      showUsSpotLine: false,
-      calcGrams: 20,
-      calcUsMakingPct: 10,
-      calcInMakingPct: 12,
-      indiaGstMode: 'composite',
-      customDate: null
-    };
-
-    let trendChart = null;
-    let toastTimer = null;
-
-    function t(key) { return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key; }
-    function getUsSpotUsdPerG(k) { return (state.usSpotOz / 31.1034768) * KARAT_PURITY[k]; }
-    function getIndiaInrPerG(k) { return (state.in22k10g / 10) * KARAT_FACTOR_FROM_22K[k]; }
-
-    function getUsLocationInfo() {
-      if (state.usStateKey === 'IL') return IL_AREAS[state.ilAreaKey];
-      if (state.usStateKey === 'CUSTOM') {
-        const parsed = parseFloat(state.customTax);
-        const rate = Number.isFinite(parsed) && parsed >= 0 ? parsed : 0;
-        return { name: `Custom (${rate.toFixed(2)}%)`, short: 'Custom U.S.', rate };
-      }
-      return US_STATES[state.usStateKey];
-    }
-
-    function fmtInr(v) { return Number.isFinite(v) ? '₹' + Math.round(v).toLocaleString('en-IN') : '₹0'; }
-    function fmtUsd(v) { return Number.isFinite(v) ? '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '$0.00'; }
-    function fmtMoney(inrVal, fx = state.fx) {
-      const usdVal = inrVal / fx;
-      if (state.currencyMode === 'INR') return fmtInr(inrVal);
-      if (state.currencyMode === 'USD') return fmtUsd(usdVal);
-      return `${fmtInr(inrVal)} (${fmtUsd(usdVal)})`;
-    }
-    function fmtPrimarySecondary(inrVal, fx = state.fx) {
-      const usdVal = inrVal / fx;
-      if (state.currencyMode === 'INR') return { primary: fmtInr(inrVal), secondary: `≈ ${fmtUsd(usdVal)}` };
-      if (state.currencyMode === 'USD') return { primary: fmtUsd(usdVal), secondary: `≈ ${fmtInr(inrVal)}` };
-      return { primary: fmtInr(inrVal), secondary: `${fmtUsd(usdVal)} USD` };
-    }
-    function getWeightLabel(g) {
-      if (state.lang === 'te') {
-        if (g === 1) return '1 గ్రాము';
-        if (g === 8) return '8 గ్రాములు';
-        if (Math.abs(g - 11.6638) < 0.01) return '1 తులం';
-        return `${g} గ్రాములు`;
-      }
-      if (g === 1) return '1 Gram';
-      if (g === 8) return '8 Grams';
-      if (Math.abs(g - 11.6638) < 0.01) return '1 Tola';
-      return `${g} Grams`;
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toastMessage').textContent = msg;
-      toast.classList.remove('toast-hidden');
-      toast.classList.add('toast-enter');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.remove('toast-enter');
-        toast.classList.add('toast-hidden');
-      }, 2600);
-    }
-
-    function applyStaticTranslations() {
-      document.documentElement.lang = state.lang === 'te' ? 'te' : 'en';
-      const map = {
-        appTitle: 'appTitle', txtBtnUpdate: 'btnUpdate', txtBtnCopy: 'btnCopy',
-        lblCurrency: 'lblCurrency', btnCurrencyBoth: 'btnBoth', lblKarat: 'lblKarat',
-        lblWeight: 'lblWeight', lblUsState: 'lblUsState', lblIlArea: 'lblIlArea',
-        lblCustomTax: 'lblCustomTax', lblIndiaGstToggle: 'lblIndiaGstToggle',
-        lblUsPrefix: 'lblUsPrefix', lblInPrefix: 'lblInPrefix',
-        usWinnerTag: 'lowerCost', inWinnerTag: 'lowerCost',
-        lblUsSpot: 'lblUsSpot', lblUsTaxShort: 'lblUsTaxShort',
-        lblInBase: 'lblInBase', lblInGstShort: 'lblInGstShort',
-        lblTrendsTitle: 'lblTrendsTitle', tab6m: 'tab6m', tabWeeks: 'tabWeeks', tabFx: 'tabFx',
-        lblLegendIn: 'lblInPrefix', lblLegendUs: 'lblUsPrefix', lblLegendSpot: 'lblLegendSpot',
-        lblShowSpotToggle: 'lblShowSpotToggle', lblCalcTitle: 'lblCalcTitle',
-        lblCalcGrams: 'lblCalcGrams', lblCalcUsMake: 'lblCalcUsMake', lblCalcInMake: 'lblCalcInMake',
-        lblCalcGstMode: 'lblCalcGstMode', lblUsBillTitle: 'lblUsBillTitle',
-        lblUsBillGold: 'lblUsBillGold', lblUsBillMake: 'lblUsBillMake',
-        lblUsBillTax: 'lblUsBillTax', lblUsBillTotal: 'lblUsBillTotal',
-        lblInBillTitle: 'lblInBillTitle', lblInBillGold: 'lblInBillGold',
-        lblInBillMake: 'lblInBillMake', lblInBillTotal: 'lblInBillTotal',
-        footerNote: 'footerNote', modalTitle: 'modalTitle', modalFxBoxTitle: 'modalFxBoxTitle',
-        btnFetchLiveFx: 'btnFetchFx', lblModalFx: 'lblModalFx', lblModalUsOz: 'lblModalUsOz',
-        lblModalIn10g: 'lblModalIn10g', btnResetRates: 'btnReset',
-        btnCancelModal: 'btnCancel', btnSaveRates: 'btnSave'
-      };
-      Object.entries(map).forEach(([id, key]) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = t(key);
-      });
-      const weightNames = state.lang === 'te'
-        ? { '10': '10 గ్రాములు', '1': '1 గ్రాము', '8': '8 గ్రాములు (1 సావరిన్)', '11.6638': '1 తులం (11.66 గ్రా)', '100': '100 గ్రాములు' }
-        : { '10': '10 Grams', '1': '1 Gram', '8': '8 Grams (1 Sovereign)', '11.6638': '11.66g (1 Tola)', '100': '100 Grams' };
-      document.querySelectorAll('#weightSelect option').forEach(o => { if (weightNames[o.value]) o.textContent = weightNames[o.value]; });
-      document.querySelectorAll('.lang-btn').forEach(btn => {
-        const active = btn.dataset.lang === state.lang;
-        btn.classList.toggle('lang-active', active);
-        btn.classList.toggle('lang-inactive', !active);
-      });
-    }
-
-    // ---- Dates & history -------------------------------------------------
-    function isoToDate(iso) { return new Date(iso + 'T00:00:00Z'); }
-    function addDaysIso(iso, n) { const d = isoToDate(iso); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
-    function addMonthsIso(iso, n) { const d = isoToDate(iso); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n); return d.toISOString().slice(0, 10); }
-    function todayIso() { return new Date().toLocaleDateString('en-CA'); }
-    function dateLocale() { return state.lang === 'te' ? 'te-IN' : 'en-US'; }
-    function fmtShortDate(iso) { return isoToDate(iso).toLocaleDateString(dateLocale(), { timeZone: 'UTC', month: 'short', day: 'numeric' }); }
-    function fmtMonth(iso) { return isoToDate(iso).toLocaleDateString(dateLocale(), { timeZone: 'UTC', month: 'short' }); }
-    function fmtLongDate(iso) { return isoToDate(iso).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }); }
-
-    function applyBaseline() {
-      const L = DATA.latest;
-      BASELINE = { fx: L.fx, usSpotOz: L.usSpotOz, in22k10g: L.in22k10g, date: L.date, dateLabel: fmtLongDate(L.date), indiaSource: L.indiaSource || 'estimate', indiaRateDate: L.indiaRateDate || L.date };
-    }
-
-    // All history rows, with the rates currently on screen as the newest point.
-    function getHistoryRows() {
-      const rows = (DATA.history || []).map(r => ({ ...r }));
-      const cur = { date: state.isCustomRates ? (state.customDate || todayIso()) : BASELINE.date, usSpotOz: state.usSpotOz, fx: state.fx, in22k10g: state.in22k10g };
-      const i = rows.findIndex(r => r.date === cur.date);
-      if (i >= 0) rows[i] = cur; else rows.push(cur);
-      rows.sort((x, y) => x.date.localeCompare(y.date));
-      return rows;
-    }
-
-    function toGoldPoint(r, label) {
-      return { date: r.date, label, us22kUsdG: (r.usSpotOz / TROY_OZ_G) * (22 / 24), in22kInrG: r.in22k10g / 10, fx: r.fx };
-    }
-
-    function buildSeries(tab) {
-      const rows = getHistoryRows();
-      const last = rows[rows.length - 1].date;
-      if (tab === 'fx') {
-        const from = addDaysIso(last, -183);
-        return rows.filter(r => r.date >= from && Number.isFinite(r.fx)).map(r => ({ date: r.date, label: fmtShortDate(r.date), fx: r.fx }));
-      }
-      const gold = rows.filter(r => Number.isFinite(r.usSpotOz) && Number.isFinite(r.in22k10g) && Number.isFinite(r.fx));
-      if (tab === 'weeks') {
-        const from = addDaysIso(last, -30);
-        return gold.filter(r => r.date >= from).map(r => toGoldPoint(r, fmtShortDate(r.date)));
-      }
-      // 6 months: the last reading of each month, ending with the latest day
-      const fromMonth = addMonthsIso(last, -6).slice(0, 7);
-      const byMonth = new Map();
-      gold.forEach(r => { const mk = r.date.slice(0, 7); if (mk >= fromMonth) byMonth.set(mk, r); });
-      const pts = [...byMonth.values()];
-      return pts.map((r, i) => toGoldPoint(r, i === pts.length - 1 ? fmtShortDate(r.date) : fmtMonth(r.date)));
-    }
-
-    function renderAll() {
-      applyStaticTranslations();
-
-      const usLoc = getUsLocationInfo();
-      const inGstRate = state.includeIndiaGst ? 3 : 0;
-      const w = state.weightGrams;
-
-      document.getElementById('headerRateBadge').textContent = `${state.dateLabel} • 1 USD = ₹${state.fx.toFixed(2)}`;
-
-      const usBaseInr = getUsSpotUsdPerG(state.karat) * w * state.fx;
-      const usTaxInr = usBaseInr * (usLoc.rate / 100);
-      const usTotalInr = usBaseInr + usTaxInr;
-
-      const inBaseInr = getIndiaInrPerG(state.karat) * w;
-      const inGstInr = inBaseInr * (inGstRate / 100);
-      const inTotalInr = inBaseInr + inGstInr;
-
-      // U.S. Card
-      document.getElementById('usCardCityName').textContent = usLoc.name;
-      document.getElementById('usCardMeta').textContent = `${state.karat} • ${getWeightLabel(w)} • ${usLoc.rate.toFixed(2)}% ${state.lang === 'te' ? 'టాక్స్' : 'Tax'}`;
-      const usD = fmtPrimarySecondary(usTotalInr);
-      document.getElementById('usPrimaryPrice').textContent = usD.primary;
-      document.getElementById('usSecondaryPrice').textContent = usD.secondary;
-      document.getElementById('usBasePrice').textContent = fmtMoney(usBaseInr);
-      document.getElementById('usTaxPctLabel').textContent = `${usLoc.rate.toFixed(2)}%`;
-      document.getElementById('usTaxAmount').textContent = fmtMoney(usTaxInr);
-      document.getElementById('usPerGram').textContent = fmtMoney(usTotalInr / w) + '/g';
-
-      // India Card
-      const inEst = !state.isCustomRates && BASELINE.indiaSource === 'estimate' ? ` • ${t('estShort')}` : '';
-      document.getElementById('inCardMeta').textContent = `${state.karat} • ${getWeightLabel(w)} • ${inGstRate > 0 ? (state.lang === 'te' ? '3% GST తో' : 'Incl. 3% GST') : t('preGst')}${inEst}`;
-      const inD = fmtPrimarySecondary(inTotalInr);
-      document.getElementById('inPrimaryPrice').textContent = inD.primary;
-      document.getElementById('inSecondaryPrice').textContent = inD.secondary;
-      document.getElementById('inBasePrice').textContent = fmtMoney(inBaseInr);
-      document.getElementById('inGstPctLabel').textContent = `${inGstRate}%`;
-      document.getElementById('inGstAmount').textContent = fmtMoney(inGstInr);
-      document.getElementById('inPerGram').textContent = fmtMoney(inTotalInr / w) + '/g';
-
-      // Verdict Strip
-      const diffInr = inTotalInr - usTotalInr;
-      const absDiffInr = Math.abs(diffInr);
-      const pctDiff = inTotalInr > 0 ? (absDiffInr / inTotalInr) * 100 : 0;
-      const banner = document.getElementById('verdictBanner');
-      const headline = document.getElementById('verdictHeadline');
-      const badge = document.getElementById('verdictSavingsBadge');
-
-      if (diffInr >= 0) {
-        document.getElementById('usWinnerTag').classList.remove('hidden');
-        document.getElementById('inWinnerTag').classList.add('hidden');
-        banner.className = 'rounded-xl px-4 py-3 border bg-emerald-50 border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
-        headline.textContent = state.lang === 'te'
-          ? `భారత్ కంటే ${usLoc.short} లో ${pctDiff.toFixed(1)}% తక్కువ (తయారీ ఛార్జీలకు ముందు)`
-          : `${usLoc.short} is ${pctDiff.toFixed(1)}% cheaper than India (before making charges)`;
-      } else {
-        document.getElementById('usWinnerTag').classList.add('hidden');
-        document.getElementById('inWinnerTag').classList.remove('hidden');
-        banner.className = 'rounded-xl px-4 py-3 border bg-amber-50 border-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2';
-        headline.textContent = state.lang === 'te'
-          ? `${usLoc.short} కంటే భారత్‌లో ${pctDiff.toFixed(1)}% తక్కువ`
-          : `India is ${pctDiff.toFixed(1)}% cheaper than ${usLoc.short}`;
-      }
-      badge.textContent = `${state.lang === 'te' ? 'ఆదా' : 'Save'}: ${fmtInr(absDiffInr)} (${fmtUsd(absDiffInr / state.fx)})`;
-
-      document.getElementById('legendInTax').textContent = inGstRate > 0 ? '3% GST' : t('preGst');
-      document.getElementById('legendUsTax').textContent = `${usLoc.rate.toFixed(2)}%`;
-      document.getElementById('legendUsSpotWrap').style.display = state.showUsSpotLine ? 'inline-flex' : 'none';
-
-      document.getElementById('footerNote').textContent = t('footerNote')
-        .replace('{date}', BASELINE.dateLabel)
-        .replace('{fx}', BASELINE.fx.toFixed(2))
-        .replace('{src}', BASELINE.indiaSource === 'manual' ? t('srcManual')
-          : BASELINE.indiaSource === 'ibja' ? t('srcIbja').replace('{d}', fmtLongDate(BASELINE.indiaRateDate))
-          : t('srcEstimate'))
-        + (state.isCustomRates ? t('customActive') : '');
-
-      renderChart();
-      renderCalculator();
-    }
-
-    // Compact axis labels: Indian lakh style for rupees (₹1.20L), plain dollars.
-    function fmtAxisInr(v) { return v >= 100000 ? `₹${(v / 100000).toFixed(2)}L` : '₹' + Math.round(v).toLocaleString('en-IN'); }
-    function fmtAxisUsd(v) { return '$' + Math.round(v).toLocaleString('en-US'); }
-
-    // Draws each line's latest value at its right end, so the reader needn't hunt in the legend.
-    const endLabelPlugin = {
-      id: 'endLabels',
-      afterDatasetsDraw(chart, args, opts) {
-        if (!opts || !opts.items) return;
-        const { ctx } = chart;
-        const placed = [];
-        opts.items.forEach(item => {
-          const meta = chart.getDatasetMeta(item.index);
-          if (!meta || meta.hidden || !meta.data.length) return;
-          const pt = meta.data[meta.data.length - 1];
-          placed.push({ x: pt.x, y: pt.y, ...item });
-        });
-        placed.sort((a, b) => a.y - b.y);
-        for (let i = 1; i < placed.length; i++) {
-          if (placed[i].y - placed[i - 1].y < 34) placed[i].y = placed[i - 1].y + 34;
-        }
-        ctx.save();
-        placed.forEach(p => {
-          const x = p.x + 10;
-          ctx.fillStyle = p.color;
-          ctx.beginPath(); ctx.arc(x + 4, p.y - 7, 4, 0, Math.PI * 2); ctx.fill();
-          ctx.textBaseline = 'middle';
-          if (chart.width >= 560) {
-            ctx.fillStyle = '#57534E';
-            ctx.font = '600 12px Inter, "Noto Sans Telugu", sans-serif';
-            const room = chart.width - (x + 12) - 4;
-            let name = p.name;
-            while (name.length > 1 && ctx.measureText(name).width > room) name = name.slice(0, -2) + '…';
-            ctx.fillText(name, x + 12, p.y - 7);
-          }
-          ctx.fillStyle = '#1C1917';
-          ctx.font = '800 14px Inter, "Noto Sans Telugu", sans-serif';
-          ctx.fillText(p.value, x, p.y + 9);
-        });
-        ctx.restore();
-      }
-    };
-
-    const AXIS_FONT = { size: 13, family: 'Inter, "Noto Sans Telugu", sans-serif' };
-    const TOOLTIP_OPTS = {
-      padding: 12,
-      titleFont: { size: 14, weight: '700' },
-      bodyFont: { size: 14 },
-      footerFont: { size: 13, weight: '700' },
-      bodySpacing: 6,
-      boxPadding: 6,
-      usePointStyle: true
-    };
-
-    function renderChart() {
-      const ctx = document.getElementById('mainTrendChart').getContext('2d');
-      const usLoc = getUsLocationInfo();
-      const usTaxMult = 1 + usLoc.rate / 100;
-      const inGstMult = state.includeIndiaGst ? 1.03 : 1.0;
-      const kFactor = KARAT_FACTOR_FROM_22K[state.karat];
-      const w = state.weightGrams;
-      const useUsdAxis = state.currencyMode === 'USD';
-      const te = state.lang === 'te';
-      const insightEl = document.getElementById('chartInsight');
-
-      if (trendChart) trendChart.destroy();
-
-      if (state.activeChartTab === 'fx') {
-        const fxSrc = buildSeries('fx');
-        const fxVals = fxSrc.map(d => d.fx);
-        const hi = fxVals.indexOf(Math.max(...fxVals));
-        const lo = fxVals.indexOf(Math.min(...fxVals));
-        const nowFx = fxVals[fxVals.length - 1];
-        document.getElementById('chartOptionsBar').classList.add('hidden');
-        document.getElementById('chartHint').textContent = te
-          ? 'పైకి వెళ్తే రూపాయి బలహీనం (డాలర్ ఖరీదు), కిందకు వెళ్తే రూపాయి బలం.'
-          : 'Line going up = rupee weaker (a dollar costs more). Going down = rupee stronger.';
-        document.getElementById('chartSubtitle').textContent = te ? 'గత 6 నెలల డాలర్ / రూపాయి రేటు' : 'USD to INR exchange rate, past 6 months';
-        insightEl.textContent = te
-          ? `ఈరోజు 1 డాలర్ = ₹${nowFx.toFixed(2)}. ${fxSrc[hi].label} నాటి గరిష్టం ₹${fxVals[hi].toFixed(2)} కంటే ${nowFx < fxVals[hi] ? 'తక్కువ — రూపాయి బలపడింది' : 'ఎక్కువ'}.`
-          : `Today 1 USD = ₹${nowFx.toFixed(2)}, ${nowFx < fxVals[hi] ? `down from ₹${fxVals[hi].toFixed(2)} on ${fxSrc[hi].label}. The rupee has got stronger.` : 'the highest in 6 months.'}`;
-        trendChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: fxSrc.map(d => d.label),
-            datasets: [{
-              label: '1 USD',
-              data: fxVals,
-              borderColor: '#0F766E',
-              backgroundColor: 'rgba(15, 118, 110, 0.08)',
-              borderWidth: 2.5,
-              pointRadius: fxSrc.length > 40 ? 0 : 3,
-              pointHoverRadius: 6,
-              tension: 0.3,
-              fill: true
-            }]
-          },
-          plugins: [endLabelPlugin],
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            layout: { padding: { right: 78, top: 10 } },
-            interaction: { mode: 'index', intersect: false },
-            plugins: {
-              legend: { display: false },
-              endLabels: { items: [{ index: 0, color: '#0F766E', name: '1 USD', value: `₹${nowFx.toFixed(2)}` }] },
-              tooltip: { ...TOOLTIP_OPTS, callbacks: { label: (c) => ` 1 USD = ₹${c.parsed.y.toFixed(2)}` } }
-            },
-            scales: {
-              y: { grid: { color: '#F3EDE2' }, border: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 6, callback: (v) => `₹${v.toFixed(0)}` } },
-              x: { grid: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 7, maxRotation: 0 } }
-            }
-          }
-        });
-        document.getElementById('stat1Label').textContent = `6M ${t('statHigh')}`;
-        document.getElementById('stat1Value').textContent = `₹${fxVals[hi].toFixed(2)} (${fxSrc[hi].label})`;
-        document.getElementById('stat2Label').textContent = `6M ${t('statLow')}`;
-        document.getElementById('stat2Value').textContent = `₹${fxVals[lo].toFixed(2)} (${fxSrc[lo].label})`;
-        document.getElementById('stat3Label').textContent = t('statCurrent');
-        const s3 = document.getElementById('stat3Value');
-        s3.textContent = `₹${nowFx.toFixed(2)}`;
-        s3.className = 'text-sm sm:text-base font-bold mt-0.5 text-stone-900';
-        return;
-      }
-
-      document.getElementById('chartOptionsBar').classList.remove('hidden');
-      const is6m = state.activeChartTab === '6m';
-      const src = buildSeries(is6m ? '6m' : 'weeks');
-      const ptRadius = src.length > 40 ? 0 : 4;
-
-      document.getElementById('chartSubtitle').textContent = te
-        ? `${is6m ? 'గత 6 నెలలు' : 'గత 30 రోజులు'} · ${state.karat} · ${getWeightLabel(w)} · పన్నుతో కలిపి తుది ధర`
-        : `${is6m ? 'Past 6 months' : 'Last 30 days'} · ${state.karat} · ${getWeightLabel(w)} · price you pay incl. tax`;
-      document.getElementById('chartHint').textContent = te
-        ? 'కిందున్న గీత = తక్కువ ధర. రెండు గీతల మధ్య రంగు = తేడా.'
-        : 'Lower line = cheaper place to buy. Shaded gap = the difference.';
-
-      const indiaData = src.map(d => {
-        const inr = d.in22kInrG * kFactor * w * inGstMult;
-        return useUsdAxis ? +(inr / d.fx).toFixed(2) : Math.round(inr);
-      });
-      const usTaxedData = src.map(d => {
-        const usd = d.us22kUsdG * kFactor * w * usTaxMult;
-        return useUsdAxis ? +usd.toFixed(2) : Math.round(usd * d.fx);
-      });
-      const usSpotData = src.map(d => {
-        const usd = d.us22kUsdG * kFactor * w;
-        return useUsdAxis ? +usd.toFixed(2) : Math.round(usd * d.fx);
-      });
-
-      const fmtV = (v) => useUsdAxis ? fmtUsd(v) : fmtInr(v);
-      const lastI = indiaData.length - 1;
-      const inName = t('lblInPrefix');
-      const usName = usLoc.short;
-
-      const datasets = [
-        { label: inName, data: indiaData, borderColor: '#D97706', backgroundColor: '#D97706', borderWidth: 3, pointRadius: ptRadius, pointHoverRadius: 6, tension: 0.25 },
-        { label: `${usName} (${usLoc.rate.toFixed(2)}%)`, data: usTaxedData, borderColor: '#4F46E5', backgroundColor: '#4F46E5', borderWidth: 3, pointRadius: ptRadius, pointHoverRadius: 6, tension: 0.25,
-          // shade the gap between the two lines
-          fill: { target: 0, above: 'rgba(217, 119, 6, 0.10)', below: 'rgba(79, 70, 229, 0.10)' } }
-      ];
-      const endItems = [
-        { index: 0, color: '#D97706', name: inName, value: fmtV(indiaData[lastI]) },
-        { index: 1, color: '#4F46E5', name: usName, value: fmtV(usTaxedData[lastI]) }
-      ];
-      if (state.showUsSpotLine) {
-        datasets.push({ label: t('lblLegendSpot'), data: usSpotData, borderColor: '#059669', backgroundColor: '#059669', borderDash: [5, 5], borderWidth: 2, pointRadius: 0, pointHoverRadius: 5, tension: 0.25 });
-      }
-
-      trendChart = new Chart(ctx, {
-        type: 'line',
-        data: { labels: src.map(d => d.label), datasets },
-        plugins: [endLabelPlugin],
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          layout: { padding: { right: 88, top: 12 } },
-          interaction: { mode: 'index', intersect: false },
-          plugins: {
-            legend: { display: false },
-            endLabels: { items: endItems },
-            tooltip: {
-              ...TOOLTIP_OPTS,
-              callbacks: {
-                label: (c) => {
-                  const pt = src[c.dataIndex];
-                  const v = c.parsed.y;
-                  if (state.currencyMode === 'BOTH') return ` ${c.dataset.label}: ${fmtInr(v)} (${fmtUsd(v / pt.fx)})`;
-                  return ` ${c.dataset.label}: ${fmtV(v)}`;
-                },
-                footer: (items) => {
-                  const i = items[0].dataIndex;
-                  const diff = indiaData[i] - usTaxedData[i];
-                  const cheaper = diff >= 0 ? usName : inName;
-                  return te ? `${cheaper} లో ${fmtV(Math.abs(diff))} తక్కువ` : `${cheaper} cheaper by ${fmtV(Math.abs(diff))}`;
-                }
-              }
-            }
-          },
-          scales: {
-            y: { grid: { color: '#F3EDE2' }, border: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 6, callback: (v) => useUsdAxis ? fmtAxisUsd(v) : fmtAxisInr(v) } },
-            x: { grid: { display: false }, ticks: { font: AXIS_FONT, color: '#57534E', maxTicksLimit: 7, maxRotation: 0 } }
-          }
-        }
-      });
-
-      const hiI = indiaData.indexOf(Math.max(...indiaData));
-      const loI = indiaData.indexOf(Math.min(...indiaData));
-      const prefix = is6m ? '6M ' : '';
-      document.getElementById('stat1Label').textContent = `${prefix}${t('statPeak')} (${src[hiI].label})`;
-      document.getElementById('stat1Value').textContent = fmtV(indiaData[hiI]);
-      document.getElementById('stat2Label').textContent = `${prefix}${t('statLow')} (${src[loI].label})`;
-      document.getElementById('stat2Value').textContent = fmtV(indiaData[loI]);
-      const pct = is6m
-        ? ((indiaData[lastI] - indiaData[hiI]) / indiaData[hiI]) * 100
-        : ((indiaData[lastI] - indiaData[0]) / indiaData[0]) * 100;
-      document.getElementById('stat3Label').textContent = is6m ? t('statVsPeak') : t('statMove30');
-      const stat3 = document.getElementById('stat3Value');
-      stat3.textContent = `${pct > 0 ? '+' : ''}${pct.toFixed(1)}%`;
-      stat3.className = `text-sm sm:text-base font-bold mt-0.5 ${pct > 0 ? 'text-rose-700' : 'text-emerald-700'}`;
-
-      // One plain-language sentence that says what the chart shows.
-      const gap = indiaData[lastI] - usTaxedData[lastI];
-      const cheaperNow = gap >= 0 ? usName : inName;
-      const trendPct = Math.abs(pct).toFixed(1);
-      if (te) {
-        const trend = is6m
-          ? (pct < 0 ? `${src[hiI].label} గరిష్టం నుండి భారత్ ధర ${trendPct}% తగ్గింది` : 'భారత్ ధర 6 నెలల గరిష్టంలో ఉంది')
-          : `గత 30 రోజుల్లో భారత్ ధర ${trendPct}% ${pct >= 0 ? 'పెరిగింది' : 'తగ్గింది'}`;
-        insightEl.textContent = `${trend}. ఈరోజు ${cheaperNow} లో ${fmtV(Math.abs(gap))} తక్కువ.`;
-      } else {
-        const trend = is6m
-          ? (pct < 0 ? `India's price is down ${trendPct}% from its ${src[hiI].label} peak` : `India's price is at its 6-month high`)
-          : `India's price is ${pct >= 0 ? 'up' : 'down'} ${trendPct}% over the last 30 days`;
-        insightEl.textContent = `${trend}. Today ${cheaperNow} is cheaper by ${fmtV(Math.abs(gap))}.`;
-      }
-    }
-
-    function renderCalculator() {
-      const g = Math.max(0.1, parseFloat(state.calcGrams) || 1);
-      const usLoc = getUsLocationInfo();
-      const usGoldInr = getUsSpotUsdPerG(state.karat) * g * state.fx;
-      const usMakeInr = usGoldInr * (state.calcUsMakingPct / 100);
-      const usTaxInr = (usGoldInr + usMakeInr) * (usLoc.rate / 100);
-      const usTotalInr = usGoldInr + usMakeInr + usTaxInr;
-
-      const inGoldInr = getIndiaInrPerG(state.karat) * g;
-      const inMakeInr = inGoldInr * (state.calcInMakingPct / 100);
-      const inTaxInr = state.indiaGstMode === 'composite'
-        ? (inGoldInr + inMakeInr) * 0.03
-        : (inGoldInr * 0.03) + (inMakeInr * 0.05);
-      const inTotalInr = inGoldInr + inMakeInr + inTaxInr;
-
-      document.getElementById('calcInTaxLabel').textContent = state.indiaGstMode === 'composite' ? t('gstCompLabel') : t('gstSplitLabel');
-      document.getElementById('calcUsMakingLabel').textContent = `${state.calcUsMakingPct}%`;
-      document.getElementById('calcInMakingLabel').textContent = `${state.calcInMakingPct}%`;
-
-      document.getElementById('calcUsCityLabel').textContent = usLoc.short;
-      document.getElementById('calcUsKaratWeight').textContent = `${state.karat} • ${g}g`;
-      document.getElementById('calcUsGoldVal').textContent = fmtMoney(usGoldInr);
-      document.getElementById('calcUsMakePctText').textContent = `${state.calcUsMakingPct}%`;
-      document.getElementById('calcUsMakeVal').textContent = fmtMoney(usMakeInr);
-      document.getElementById('calcUsTaxPctText').textContent = `${usLoc.rate.toFixed(2)}%`;
-      document.getElementById('calcUsTaxVal').textContent = fmtMoney(usTaxInr);
-      document.getElementById('calcUsTotal').textContent = fmtMoney(usTotalInr);
-
-      document.getElementById('calcInKaratWeight').textContent = `${state.karat} • ${g}g`;
-      document.getElementById('calcInGoldVal').textContent = fmtMoney(inGoldInr);
-      document.getElementById('calcInMakePctText').textContent = `${state.calcInMakingPct}%`;
-      document.getElementById('calcInMakeVal').textContent = fmtMoney(inMakeInr);
-      document.getElementById('calcInTaxVal').textContent = fmtMoney(inTaxInr);
-      document.getElementById('calcInTotal').textContent = fmtMoney(inTotalInr);
-
-      const diff = inTotalInr - usTotalInr;
-      if (diff >= 0) {
-        document.getElementById('calcVerdictText').textContent = state.lang === 'te' ? `${g}గ్రా ${state.karat} పై ${usLoc.short} లో ఆదా:` : `Buying ${g}g ${state.karat} in ${usLoc.short} saves:`;
-        document.getElementById('calcVerdictAmount').textContent = `${fmtInr(diff)} (${fmtUsd(diff / state.fx)})`;
-      } else {
-        document.getElementById('calcVerdictText').textContent = state.lang === 'te' ? `${g}గ్రా ${state.karat} పై భారత్‌లో ఆదా:` : `Buying ${g}g ${state.karat} in India saves:`;
-        document.getElementById('calcVerdictAmount').textContent = `${fmtInr(Math.abs(diff))} (${fmtUsd(Math.abs(diff) / state.fx)})`;
-      }
-    }
-
-    function copySummary() {
-      const usLoc = getUsLocationInfo();
-      const w = state.weightGrams;
-      const usTotalInr = getUsSpotUsdPerG(state.karat) * w * state.fx * (1 + usLoc.rate / 100);
-      const inTotalInr = getIndiaInrPerG(state.karat) * w * (state.includeIndiaGst ? 1.03 : 1.0);
-      const diff = inTotalInr - usTotalInr;
-      const text = state.lang === 'te'
-        ? `బంగారం ధర (${state.dateLabel}) — ${state.karat} (${getWeightLabel(w)})\n• అమెరికా (${usLoc.short}, ${usLoc.rate.toFixed(2)}%): ${fmtInr(usTotalInr)} (${fmtUsd(usTotalInr / state.fx)})\n• భారత్ (${state.includeIndiaGst ? '3% GST తో' : 'GST ముందు'}): ${fmtInr(inTotalInr)} (${fmtUsd(inTotalInr / state.fx)})\nతేడా: ${fmtInr(Math.abs(diff))} (${fmtUsd(Math.abs(diff) / state.fx)})`
-        : `Gold Price (${state.dateLabel}) — ${state.karat} (${getWeightLabel(w)})\n• U.S. (${usLoc.short}, ${usLoc.rate.toFixed(2)}% tax): ${fmtInr(usTotalInr)} (${fmtUsd(usTotalInr / state.fx)})\n• India (${state.includeIndiaGst ? 'incl. 3% GST' : 'pre-GST'}): ${fmtInr(inTotalInr)} (${fmtUsd(inTotalInr / state.fx)})\nDifference: ${fmtInr(Math.abs(diff))} (${fmtUsd(Math.abs(diff) / state.fx)})`;
-
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast(t('toastCopied'))).catch(() => fallbackCopy(text));
-      } else {
-        fallbackCopy(text);
-      }
-    }
-
-    function fallbackCopy(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); showToast(t('toastCopied')); } catch (e) {}
-      document.body.removeChild(ta);
-    }
-
-    async function fetchLiveFxRate() {
-      const statusEl = document.getElementById('fxFetchStatus');
-      const btn = document.getElementById('btnFetchLiveFx');
-      btn.disabled = true;
-      btn.textContent = '...';
-      try {
-        const res = await fetch('https://open.er-api.com/v6/latest/USD');
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        const data = await res.json();
-        if (data && data.rates && Number.isFinite(data.rates.INR)) {
-          document.getElementById('inputFxRate').value = data.rates.INR.toFixed(2);
-          statusEl.textContent = `1 USD = ₹${data.rates.INR.toFixed(2)}`;
-        } else {
-          throw new Error('Missing INR');
-        }
-      } catch (e) {
-        statusEl.textContent = state.lang === 'te' ? 'రేటు పొందలేకపోయాము — కింద టైప్ చేయండి.' : 'Could not fetch — enter manually below.';
-      } finally {
-        btn.disabled = false;
-        btn.textContent = t('btnFetchFx');
-      }
-    }
-
-    async function loadPublishedData() {
-      try {
-        const res = await fetch('data/prices.json', { cache: 'no-cache' });
-        if (res.ok) {
-          const d = await res.json();
-          if (d && d.latest && Number.isFinite(d.latest.fx) && Number.isFinite(d.latest.usSpotOz) && Number.isFinite(d.latest.in22k10g) && Array.isArray(d.history)) DATA = d;
-        }
-      } catch (e) { /* offline or opened from disk: use the embedded copy */ }
-      applyBaseline();
-    }
-
-    async function init() {
-      if (window.lucide) lucide.createIcons();
-      await loadPublishedData();
-      state.fx = BASELINE.fx; state.usSpotOz = BASELINE.usSpotOz; state.in22k10g = BASELINE.in22k10g;
-      state.dateLabel = BASELINE.dateLabel;
-      try {
-        const savedLang = localStorage.getItem(LANG_KEY);
-        if (savedLang === 'en' || savedLang === 'te') state.lang = savedLang;
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const p = JSON.parse(raw);
-          // Custom rates only win until a newer daily update is published.
-          if (p && Number.isFinite(p.fx) && Number.isFinite(p.usSpotOz) && Number.isFinite(p.in22k10g) && typeof p.savedDate === 'string' && p.savedDate >= BASELINE.date) {
-            state.fx = p.fx; state.usSpotOz = p.usSpotOz; state.in22k10g = p.in22k10g;
-            state.isCustomRates = true; state.customDate = p.savedDate; state.dateLabel = p.dateLabel || 'Updated';
-          } else {
-            localStorage.removeItem(STORAGE_KEY);
-          }
-        }
-      } catch (e) {}
-
-      document.querySelectorAll('.lang-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.lang = btn.dataset.lang;
-        try { localStorage.setItem(LANG_KEY, state.lang); } catch (e) {}
-        renderAll();
-      }));
-
-      document.querySelectorAll('.currency-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.currencyMode = btn.dataset.currency;
-        document.querySelectorAll('.currency-btn').forEach(b => {
-          b.classList.toggle('pill-active', b === btn);
-          b.classList.toggle('pill-inactive', b !== btn);
-        });
-        renderAll();
-      }));
-
-      document.querySelectorAll('.karat-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.karat = btn.dataset.karat;
-        document.querySelectorAll('.karat-btn').forEach(b => {
-          b.classList.toggle('pill-active', b === btn);
-          b.classList.toggle('pill-inactive', b !== btn);
-        });
-        renderAll();
-      }));
-
-      document.getElementById('weightSelect').addEventListener('change', (e) => { state.weightGrams = parseFloat(e.target.value); renderAll(); });
-      document.getElementById('usStateSelect').addEventListener('change', (e) => {
-        state.usStateKey = e.target.value;
-        document.getElementById('ilCityWrap').classList.toggle('hidden', state.usStateKey !== 'IL');
-        document.getElementById('customTaxWrap').classList.toggle('hidden', state.usStateKey !== 'CUSTOM');
-        renderAll();
-      });
-      document.getElementById('ilCitySelect').addEventListener('change', (e) => { state.ilAreaKey = e.target.value; renderAll(); });
-      document.getElementById('customTaxInput').addEventListener('input', (e) => { state.customTax = e.target.value; renderAll(); });
-      document.getElementById('indiaGstToggle').addEventListener('change', (e) => { state.includeIndiaGst = e.target.checked; renderAll(); });
-
-      document.querySelectorAll('.chart-tab-btn').forEach(btn => btn.addEventListener('click', () => {
-        state.activeChartTab = btn.dataset.chartTab;
-        document.querySelectorAll('.chart-tab-btn').forEach(b => {
-          b.classList.toggle('pill-active', b === btn);
-          b.classList.toggle('pill-inactive', b !== btn);
-        });
-        renderChart();
-      }));
-      document.getElementById('showUsSpotToggle').addEventListener('change', (e) => { state.showUsSpotLine = e.target.checked; renderAll(); });
-
-      document.getElementById('calcGramsInput').addEventListener('input', (e) => { state.calcGrams = parseFloat(e.target.value) || 1; renderCalculator(); });
-      document.getElementById('calcUsMakingRange').addEventListener('input', (e) => { state.calcUsMakingPct = parseInt(e.target.value, 10); renderCalculator(); });
-      document.getElementById('calcInMakingRange').addEventListener('input', (e) => { state.calcInMakingPct = parseInt(e.target.value, 10); renderCalculator(); });
-      document.getElementById('indiaGstModeSelect').addEventListener('change', (e) => { state.indiaGstMode = e.target.value; renderCalculator(); });
-      document.querySelectorAll('.preset-gram-btn').forEach(btn => btn.addEventListener('click', () => {
-        const g = parseInt(btn.dataset.presetGrams, 10);
-        state.calcGrams = g;
-        document.getElementById('calcGramsInput').value = g;
-        renderCalculator();
-      }));
-
-      document.getElementById('btnCopySummary').addEventListener('click', copySummary);
-      document.getElementById('btnOpenUpdateModal').addEventListener('click', () => {
-        document.getElementById('inputFxRate').value = state.fx.toFixed(2);
-        document.getElementById('inputUsSpotOz').value = state.usSpotOz.toFixed(2);
-        document.getElementById('inputIndia22k10g').value = Math.round(state.in22k10g);
-        document.getElementById('fxFetchStatus').textContent = t('fxFetchIdle');
-        document.getElementById('updateModal').classList.remove('hidden');
-      });
-      const closeModal = () => document.getElementById('updateModal').classList.add('hidden');
-      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
-      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
-      document.getElementById('btnFetchLiveFx').addEventListener('click', fetchLiveFxRate);
-
-      document.getElementById('btnSaveRates').addEventListener('click', () => {
-        const fx = parseFloat(document.getElementById('inputFxRate').value);
-        const usOz = parseFloat(document.getElementById('inputUsSpotOz').value);
-        const in10g = parseFloat(document.getElementById('inputIndia22k10g').value);
-        if (!Number.isFinite(fx) || fx <= 0 || !Number.isFinite(usOz) || usOz <= 0 || !Number.isFinite(in10g) || in10g <= 0) return;
-        state.fx = fx; state.usSpotOz = usOz; state.in22k10g = in10g;
-        state.isCustomRates = true;
-        state.customDate = todayIso();
-        state.dateLabel = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ fx, usSpotOz: usOz, in22k10g: in10g, dateLabel: state.dateLabel, savedDate: state.customDate })); } catch (e) {}
-        closeModal(); renderAll(); showToast(t('toastSaved'));
-      });
-
-      document.getElementById('btnResetRates').addEventListener('click', () => {
-        state.fx = BASELINE.fx; state.usSpotOz = BASELINE.usSpotOz; state.in22k10g = BASELINE.in22k10g;
-        state.isCustomRates = false; state.customDate = null; state.dateLabel = BASELINE.dateLabel;
-        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
-        closeModal(); renderAll(); showToast(t('toastReset'));
-      });
-
-      renderAll();
-    }
-
-    window.addEventListener('DOMContentLoaded', init);
-  </script>
 </body>
 </html>

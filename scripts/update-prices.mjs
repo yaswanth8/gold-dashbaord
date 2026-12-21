@@ -12,6 +12,7 @@
 // Usage: node scripts/update-prices.mjs   (Node 18+, no dependencies)
 
 import { readFile, writeFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
 
 const DATA_FILE = new URL('../data/prices.json', import.meta.url);
 const TROY_OZ_G = 31.1034768;
@@ -54,25 +55,45 @@ async function fetchFx() {
   }
 }
 
-// Returns { date: 'YYYY-MM-DD', session: 'AM'|'PM', in22k10g } for the newest IBJA 916 rate.
+const inRange = v => v > 20000 && v < 1000000;
+
+// The newest day IBJA could have published on. India time minus 12 hours: before noon IST the
+// newest rate is still the previous day's. Weekends step back to Friday.
+export function lastIbjaDay(now) {
+  const d = new Date(now.getTime() + (5.5 - 12) * 36e5);
+  while ([0, 6].includes(d.getUTCDay())) d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+// Reads the newest 916 rate from the IBJA home page: { date: 'YYYY-MM-DD', session: 'AM'|'PM', in22k10g }.
+// The page has an undated "today" table, and a dated history table that runs a day behind it.
+export function parseIbja916(html, now) {
+  const rowRe = /data-label="(AM|PM)"><strong>(\d{2})\/(\d{2})\/(\d{4})<\/strong><\/td>[\s\S]*?data-label="Gold 916">\s*(\d+)/g;
+  const dated = [...html.matchAll(rowRe)]
+    .map(m => ({ date: `${m[4]}-${m[3]}-${m[2]}`, session: m[1], in22k10g: Number(m[5]) }))
+    .filter(r => inRange(r.in22k10g))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session));
+  const newestDated = dated[dated.length - 1];
+
+  const today = {};
+  for (const m of html.matchAll(/id="lblGold916_(AM|PM)"[^>]*>\s*(\d+)/g)) {
+    if (inRange(Number(m[2]))) today[m[1]] = Number(m[2]);
+  }
+  const session = today.PM ? 'PM' : 'AM';
+  if (today[session]) {
+    // On holidays the "today" table can repeat a day that is already in the history table.
+    const repeated = newestDated && dated.some(r => r.date === newestDated.date && r.session === session && r.in22k10g === today[session]);
+    const date = repeated ? newestDated.date : lastIbjaDay(now);
+    if (!newestDated || date >= newestDated.date) return { date, session, in22k10g: today[session] };
+  }
+  if (!newestDated) throw new Error('IBJA: no 916 rates found (page layout changed?)');
+  return newestDated;
+}
+
 async function fetchIbja916() {
   const res = await fetch('https://ibjarates.com/', { headers: { 'User-Agent': 'Mozilla/5.0 (gold-dashboard-updater)' } });
   if (!res.ok) throw new Error(`IBJA HTTP ${res.status}`);
-  const html = await res.text();
-  const rowRe = /data-label="(AM|PM)"><strong>(\d{2})\/(\d{2})\/(\d{4})<\/strong><\/td>[\s\S]*?data-label="Gold 916">\s*(\d+)/g;
-  const rows = [];
-  for (const m of html.matchAll(rowRe)) {
-    rows.push({ date: `${m[4]}-${m[3]}-${m[2]}`, session: m[1], in22k10g: Number(m[5]) });
-  }
-  if (!rows.length) throw new Error('IBJA: no 916 rows found (page layout changed?)');
-  rows.sort((a, b) => a.date.localeCompare(b.date) || a.session.localeCompare(b.session));
-  const latest = rows[rows.length - 1];
-  if (!(latest.in22k10g > 20000 && latest.in22k10g < 1000000)) throw new Error(`IBJA 916 out of range: ${latest.in22k10g}`);
-  return latest;
-}
-
-function todayInIndia() {
-  return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Kolkata' }); // YYYY-MM-DD
+  return parseIbja916(await res.text(), new Date());
 }
 
 const round = (v, dp) => Math.round(v * 10 ** dp) / 10 ** dp;
@@ -107,7 +128,8 @@ async function main() {
     data.indiaPremium = round((in22k10g / 10) * (24 / 22) / spot24kInrPerG, 4);
   }
 
-  const date = todayInIndia();
+  // UTC, so a run that GitHub starts late isn't dated tomorrow for U.S. readers.
+  const date = new Date().toISOString().slice(0, 10);
   const entry = { date, usSpotOz: round(usSpotOz, 2), fx: round(fx, 2), in22k10g };
   data.latest = { date, usSpotOz: round(usSpotOz, 2), fx: round(fx, 5), in22k10g, indiaSource, indiaRateDate };
   data.updatedAt = new Date().toISOString();
@@ -122,4 +144,6 @@ async function main() {
   console.log(`${date}: spot $${entry.usSpotOz}/oz, 1 USD = ₹${entry.fx}, India 22K ₹${in22k10g}/10g (${indiaSource})`);
 }
 
-main().catch(e => { console.error(e.message); process.exit(1); });
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  main().catch(e => { console.error(e.message); process.exit(1); });
+}
