@@ -1,14 +1,14 @@
 {
- "updatedAt": "2026-12-23T06:40:45.277Z",
+ "updatedAt": "2026-12-23T19:15:00.811Z",
  "latest": {
   "date": "2026-12-23",
-  "usSpotOz": 3593.67,
+  "usSpotOz": 3606.9,
   "fx": 92.8193,
-  "in22k10g": 113295,
+  "in22k10g": 113654,
   "indiaSource": "ibja",
   "indiaRateDate": "2026-12-23"
  },
- "indiaPremium": 1.1525,
+ "indiaPremium": 1.1519,
  "history": [
   {
    "date": "2026-06-15",
@@ -168,9 +168,9 @@
   },
   {
    "date": "2026-12-23",
-   "usSpotOz": 3593.67,
+   "usSpotOz": 3606.9,
    "fx": 92.82,
-   "in22k10g": 113295
+   "in22k10g": 113654
   }
  ]
 }
